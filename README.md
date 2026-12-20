@@ -6,7 +6,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github&colorA=17183B&colorB=FFD1DA&style=for-the-badge)](https://github.com/hipony/magnolia-theme)[![License](https://img.shields.io/badge/license-BSL-blue.svg?colorA=17183B&colorB=DCE5E0&style=for-the-badge)](https://opensource.org/licenses/BSL-1.0)
 
-A dark theme with gentle colors with focus on C++. The palette also has a light appearance, used by apps that follow the system light or dark setting (T3 Code).
+A dark and a light theme with gentle colors with focus on C++. The light theme is generated from the dark one with the light palette below.
 
 ## Preview
 
@@ -15,11 +15,11 @@ A dark theme with gentle colors with focus on C++. The palette also has a light 
 ## Installation
 
 1. Install from [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=hipony.magnolia-theme) or run (Ctrl+P) `ext install hipony.magnolia-theme`
-2. Run command: `Preferences: Color Theme` → Select "Magnolia Theme"
+2. Run command: `Preferences: Color Theme` → Select "Magnolia Theme" (dark) or "Magnolia Light Theme"
 
 ## Palette
 
-The palette in [`palette/palette.json`](palette/palette.json) is the source of truth for both appearances: `colors` holds the dark palette, `light` the light palette. `python3 tools/generate.py` lints the VS Code theme against it and regenerates the exports below.
+The palette in [`palette/palette.json`](palette/palette.json) is the source of truth for both appearances: `colors` holds the dark palette, `light` the light palette. `python3 tools/generate.py` lints the dark VS Code theme against it, generates the light VS Code theme from the dark one (`vscodeLight` rules), and regenerates the exports below. Edit only the dark theme file; the light file is generated.
 
 <!-- generated:palette:start -->
 
@@ -134,6 +134,29 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `hl-preprocessor` | `#5b4751` | Preprocessor directives, attributes | `blush` |
 | `hl-tag` | `#6f5658` | Tags | `taupe` |
 | `hl-punctuation` | `#7e666a` | Punctuation | `fg.rose` |
+| **Terminal (ANSI only)** | | | |
+| `cyan-bright` | `#426861` | Terminal bright cyan: the hue of ansi.cyan.bright, 5.4:1 on window | `ansi.cyan.bright` |
+
+Light terminal mapping (ANSI 16, used by the light VS Code theme):
+
+| Slot | Color | Hex |
+| --- | --- | --- |
+| 0 | `text` | `#1a1a1a` |
+| 8 (bright black) | `text-faint` | `#808080` |
+| 1 | `red-light` | `#a14260` |
+| 9 (bright red) | `hl-keyword` | `#983461` |
+| 2 | `jade` | `#2f6e3a` |
+| 10 (bright green) | `hl-string` | `#3b602c` |
+| 3 | `sand` | `#7d5c0b` |
+| 11 (bright yellow) | `hl-parameter` | `#734a17` |
+| 4 | `hl-function` | `#63528b` |
+| 12 (bright blue) | `lilac` | `#6a4fb3` |
+| 5 | `hl-escape` | `#704565` |
+| 13 (bright magenta) | `rose` | `#b0306a` |
+| 6 | `sky` | `#1d6a80` |
+| 14 (bright cyan) | `cyan-bright` | `#426861` |
+| 7 | `paper-edge` | `#e8e8e8` |
+| 15 (bright white) | `paper` | `#fdfdfd` |
 
 <!-- generated:palette:end -->
 

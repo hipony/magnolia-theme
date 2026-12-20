@@ -2,6 +2,8 @@
 """Magnolia theme generator.
 
 - Lints the VS Code theme against palette/palette.json (no stray colors)
+- Generates the light VS Code theme from the dark one (palette.json["vscodeLight"]) and lints it:
+  light palette colors only, the light ANSI mapping, 4.5:1 contrast of every token color
 - Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, a Mailspring theme, and a T3 Code theme into exports/
 - Regenerates the palette table in README.md
 
@@ -18,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "palette.json"
 THEME_PATH = ROOT / "themes" / "Magnolia Theme-color-theme.json"
+LIGHT_THEME_PATH = ROOT / "themes" / "Magnolia Light-color-theme.json"
 README_PATH = ROOT / "README.md"
 T3CODE_CSS_PATH = ROOT / "tools" / "t3code.css"
 EXPORTS = ROOT / "exports"
@@ -103,6 +106,118 @@ def lint(palette):
         return False
     print(f"LINT: OK ({len(theme['colors'])} UI keys, all colors trace to the palette)")
     return lint_ansi(palette, theme)
+
+
+# ---------- VS Code light theme ----------
+
+def emit_vscode_light(palette):
+    """Write the light VS Code theme: the dark theme with every palette color swapped."""
+    p = palette
+    rules = p["vscodeLight"]
+    dark_names = {}
+    for name, entry in p["colors"].items():
+        dark_names.setdefault(hex_base(entry["hex"])[0], name)
+    light = p["_light_by_name"]
+    allowlist = {h.lower() for h in p["lint"]["allowlist"]}
+    fill_re, not_fill_re = re.compile(rules["fillPattern"]), re.compile(rules["notFillPattern"])
+
+    def swap(hexcolor, table, where):
+        if hexcolor.lower() in allowlist:
+            return hexcolor
+        base, alpha = hex_base(hexcolor)
+        name = dark_names.get(base)
+        if name is None:
+            raise SystemExit(f"vscodeLight: {where}: {hexcolor} is not a palette color")
+        if table == "fill" and alpha and name in rules["fillAlpha"]:
+            target = rules["fillAlpha"][name]
+        else:
+            chain = {"fill": ("fill", "ink"), "token": ("token", "ink"), "ink": ("ink",)}[table]
+            target = next((rules[t][name] for t in chain if name in rules[t]), None)
+        if target is None:
+            raise SystemExit(f"vscodeLight: {where}: no light color for '{name}' in {table}")
+        return light[target] + (alpha or "")
+
+    def swap_tokens(node, where):
+        if isinstance(node, dict):
+            return {k: swap_tokens(v, where) for k, v in node.items()}
+        if isinstance(node, list):
+            return [swap_tokens(v, where) for v in node]
+        if isinstance(node, str) and re.fullmatch(r"#[0-9a-fA-F]{3,8}", node):
+            return swap(node, "token", where)
+        return node
+
+    dark = json.loads(THEME_PATH.read_text())
+    ansi_keys = {}
+    for i, slot in enumerate(ANSI_SLOTS):
+        ansi_keys[f"terminal.ansi{slot}"] = p["ansiLight"]["normal"][i]
+        ansi_keys[f"terminal.ansiBright{slot}"] = p["ansiLight"]["bright"][i]
+
+    colors = {}
+    for key, value in dark["colors"].items():
+        if key in rules["overrides"]:
+            colors[key] = t3_color(light, rules["overrides"][key])
+        elif key in ansi_keys:
+            colors[key] = light[ansi_keys[key]]
+        else:
+            prop = key.rsplit(".", 1)[-1]
+            kind = "fill" if fill_re.search(prop) and not not_fill_re.search(prop) else "ink"
+            colors[key] = swap(value, kind, key)
+
+    doc = {"name": rules["name"], "type": "light"}
+    for key, value in dark.items():
+        if key == "name":
+            continue
+        if key == "colors":
+            doc[key] = colors
+        elif key in ("tokenColors", "semanticTokenColors"):
+            doc[key] = swap_tokens(value, key)
+        else:
+            doc[key] = value
+    LIGHT_THEME_PATH.write_text(json.dumps(doc, indent="\t") + "\n")
+    return LIGHT_THEME_PATH
+
+
+def contrast(a, b):
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    hi, lo = sorted((lum(hex_base(a)[0]), lum(hex_base(b)[0])), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def lint_vscode_light(palette):
+    theme = json.loads(LIGHT_THEME_PATH.read_text())
+    allowed = {hex_base(h)[0] for h in palette["_light_by_name"].values()}
+    allowlist = {h.lower() for h in palette["lint"]["allowlist"]}
+    problems = []
+
+    hexes = []
+    collect_hexes([theme["colors"], theme.get("tokenColors"), theme.get("semanticTokenColors")], hexes)
+    for hx in sorted(set(hexes)):
+        if hx not in allowlist and hex_base(hx)[0] not in allowed:
+            problems.append(f"  {hx} is not a light palette color")
+
+    ref = palette["_light_by_name"]
+    for i, slot in enumerate(ANSI_SLOTS):
+        for key, name in ((f"terminal.ansi{slot}", palette["ansiLight"]["normal"][i]),
+                          (f"terminal.ansiBright{slot}", palette["ansiLight"]["bright"][i])):
+            if theme["colors"].get(key, "").lower() != ref[name].lower():
+                problems.append(f"  {key}: {theme['colors'].get(key)} != ansiLight[{name}] {ref[name]}")
+
+    background = theme["colors"]["editor.background"]
+    tokens = []
+    collect_hexes([theme.get("tokenColors"), theme.get("semanticTokenColors")], tokens)
+    for hx in sorted(set(tokens)):
+        if hex_base(hx)[1] is None and contrast(hx, background) < 4.5:
+            problems.append(f"  token color {hx}: {contrast(hx, background):.2f}:1 on {background}, below 4.5:1")
+
+    if problems:
+        print("LINT: light VS Code theme:")
+        print("\n".join(problems))
+        return False
+    print(f"LINT: light VS Code theme OK ({len(theme['colors'])} UI keys, light palette only, tokens at 4.5:1 or more)")
+    return True
 
 
 # ---------- export lint ----------
@@ -871,6 +986,7 @@ LIGHT_GROUPS = [
                  "lilac", "ember"]),
     ("Syntax", ["hl-comment", "hl-keyword", "hl-control", "hl-operator", "hl-string", "hl-escape",
                 "hl-function", "hl-parameter", "hl-preprocessor", "hl-tag", "hl-punctuation"]),
+    ("Terminal (ANSI only)", ["cyan-bright"]),
 ]
 
 
@@ -916,6 +1032,13 @@ def emit_readme(palette):
             pairs = f"`{entry['pairs']}`" if "pairs" in entry else ""
             rows.append(f"| `{name}` | `{entry['hex']}` | {entry['role']} | {pairs} |")
 
+    rows += ["", "Light terminal mapping (ANSI 16, used by the light VS Code theme):",
+             "", "| Slot | Color | Hex |", "| --- | --- | --- |"]
+    for i, slot in enumerate(ansi_names):
+        for variant, key in ((str(i), "normal"), (f"{i + 8} (bright {slot})", "bright")):
+            name = p["ansiLight"][key][i]
+            rows.append(f"| {variant} | `{name}` | `{p['_light_by_name'][name]}` |")
+
     table = "\n".join(rows)
 
     readme = README_PATH.read_text()
@@ -942,10 +1065,12 @@ def main():
     oc = emit_opencode(palette)
     ms = emit_mailspring(palette)
     t3 = emit_t3code(palette)
+    light_theme = emit_vscode_light(palette)
+    ok = lint_vscode_light(palette) and ok
     readme = emit_readme(palette)
     ok = lint_exports(palette) and ok
     print(f"WROTE: {konsole.relative_to(ROOT)}, {ghostty.relative_to(ROOT)}, {kde.relative_to(ROOT)}, {oc.relative_to(ROOT)}")
-    print(f"WROTE: {ms.relative_to(ROOT)}, {t3.relative_to(ROOT)}")
+    print(f"WROTE: {ms.relative_to(ROOT)}, {t3.relative_to(ROOT)}, {light_theme.relative_to(ROOT)}")
     print(f"WROTE: {kvantum.relative_to(ROOT)}, {plasma.relative_to(ROOT)}, {gtk.relative_to(ROOT)}")
     if readme:
         print(f"WROTE: {readme.relative_to(ROOT)}")

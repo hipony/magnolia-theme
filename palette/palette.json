@@ -322,6 +322,11 @@
 			"hex": "#7e666a",
 			"role": "Punctuation",
 			"pairs": "fg.rose"
+		},
+		"cyan-bright": {
+			"hex": "#426861",
+			"role": "Terminal bright cyan: the hue of ansi.cyan.bright, 5.4:1 on window",
+			"pairs": "ansi.cyan.bright"
 		}
 	},
 	"ansi": {
@@ -344,6 +349,28 @@
 			"ansi.petal.bright",
 			"ansi.cyan.bright",
 			"fg.bright"
+		]
+	},
+	"ansiLight": {
+		"normal": [
+			"text",
+			"red-light",
+			"jade",
+			"sand",
+			"hl-function",
+			"hl-escape",
+			"sky",
+			"paper-edge"
+		],
+		"bright": [
+			"text-faint",
+			"hl-keyword",
+			"hl-string",
+			"hl-parameter",
+			"lilac",
+			"rose",
+			"cyan-bright",
+			"paper"
 		]
 	},
 	"konsole": {
@@ -1008,6 +1035,80 @@
 				"light": "text"
 			}
 		}
+	},
+	"vscodeLight": {
+		"name": "Magnolia Light Theme",
+		"_doc": "The light VS Code theme is generated from the dark theme file: each dark palette color is replaced by a light palette color. Keys whose property names a fill (fillPattern) take the fill table, with fillAlpha for colors that carry an alpha; every other key takes the ink table; token rules take the token table, then the ink table. Terminal ANSI keys take ansiLight. Tables fall back fill -> ink and token -> ink.",
+		"fillPattern": "(?i)(background|highlight|selection|shadow|slider|ruler|fill|wash)",
+		"notFillPattern": "(?i)(foreground|border)",
+		"ink": {
+			"bg.base": "paper",
+			"bg.chrome": "paper",
+			"bg.deep": "paper",
+			"fg": "text",
+			"fg.bright": "text",
+			"fg.bone": "text-soft",
+			"fg.muted": "text-second",
+			"fg.faint": "text-faint",
+			"fg.rose": "hl-punctuation",
+			"border": "window-border",
+			"red": "red-light",
+			"mint": "jade",
+			"green": "jade",
+			"blush": "hl-preprocessor",
+			"gold": "sand",
+			"sand": "sand",
+			"peach": "ember",
+			"punch": "rose",
+			"dusk": "text-second",
+			"lilac": "lilac",
+			"taupe": "link-mark",
+			"cream": "hl-operator",
+			"petal": "hl-escape",
+			"maroon": "red-light",
+			"sky": "sky",
+			"azure": "sky",
+			"periwinkle": "lilac",
+			"rosewater": "text",
+			"flamingo": "hl-control",
+			"comment": "hl-comment",
+			"rust": "hl-tag"
+		},
+		"token": {
+			"punch": "hl-keyword",
+			"fg": "hl-control",
+			"cream": "hl-operator",
+			"green": "hl-string",
+			"petal": "hl-escape",
+			"lilac": "hl-function",
+			"peach": "hl-parameter",
+			"blush": "hl-preprocessor",
+			"taupe": "hl-tag",
+			"fg.rose": "hl-punctuation",
+			"comment": "hl-comment",
+			"gold": "sand",
+			"mint": "jade"
+		},
+		"fill": {
+			"bg.base": "background",
+			"bg.chrome": "window",
+			"bg.deep": "paper-edge",
+			"fg": "rose",
+			"border": "window-border",
+			"dusk": "accent-soft",
+			"red": "red-light",
+			"mint": "jade",
+			"green": "jade",
+			"sand": "sand",
+			"taupe": "accent-soft",
+			"sky": "sky",
+			"blush": "accent-soft",
+			"peach": "ember"
+		},
+		"fillAlpha": {
+			"fg": "accent-soft"
+		},
+		"overrides": {}
 	},
 	"lint": {
 		"allowlist": [

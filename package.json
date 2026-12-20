@@ -1,12 +1,12 @@
 {
   "name": "magnolia-theme",
   "displayName": "Magnolia Theme",
-  "description": "A dark theme with gentle colors with focus on C++",
+  "description": "A dark and a light theme with gentle colors with focus on C++",
   "repository": {
     "url": "https://github.com/hipony/magnolia-theme"
   },
   "publisher": "hipony",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "engines": {
     "vscode": "^1.97.0"
   },
@@ -23,6 +23,11 @@
         "label": "Magnolia Theme",
         "uiTheme": "vs-dark",
         "path": "./themes/Magnolia Theme-color-theme.json"
+      },
+      {
+        "label": "Magnolia Light Theme",
+        "uiTheme": "vs",
+        "path": "./themes/Magnolia Light-color-theme.json"
       }
     ]
   }
