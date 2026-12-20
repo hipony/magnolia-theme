@@ -1115,6 +1115,9 @@
 			"#00000000",
 			"#000000aa",
 			"#000000c0"
+		],
+		"extensionKeyPrefixes": [
+			"gitlens."
 		]
 	}
 }

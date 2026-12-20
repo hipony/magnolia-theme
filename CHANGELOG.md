@@ -8,6 +8,16 @@ All notable changes to the "magnolia-theme" extension will be documented in this
 
 - Magnolia Light Theme for VS Code (`themes/Magnolia Light-color-theme.json`), generated from the dark theme by the `vscodeLight` rules in `palette/palette.json`: text, fill and token tables map each dark palette color to a light one; every token color reaches 4.5:1 on the editor background (linted)
 - Light terminal mapping (`ansiLight`) and the light bright cyan `cyan-bright` `#426861`
+- Lint check: every UI key of the dark theme must be a color that the installed VS Code registers (`gitlens.*` allowed); skipped when no VS Code is found
+
+### Fixed
+
+- Keyboard focus is visible again: `focusBorder` was fully transparent, now `fg` at 50 %
+- Colors for VS Code keys that fell back to stock colors: `strongForeground`, `inputOption.hoverBackground`, `editorOverviewRuler.selectionHighlightForeground`, debug inline values, the MCP warning and star, chat progress icons and badge gradient, the agents CI banner
+
+### Removed
+
+- The seven `gauge.*` keys, which VS Code 1.150 no longer registers
 - Light palette (`light` in `palette/palette.json`): backgrounds, text, accents and syntax colors for a light appearance; each light color names the dark color it pairs with
 - T3 Code theme (`exports/t3code/magnolia.json`) with a dark and a light variant, colors and a CSS layer generated from the palette and linted against it
 

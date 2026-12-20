@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Magnolia theme generator.
 
-- Lints the VS Code theme against palette/palette.json (no stray colors)
+- Lints the VS Code theme against palette/palette.json (no stray colors) and against the color ids of the installed VS Code
 - Generates the light VS Code theme from the dark one (palette.json["vscodeLight"]) and lints it:
   light palette colors only, the light ANSI mapping, 4.5:1 contrast of every token color
 - Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, a Mailspring theme, and a T3 Code theme into exports/
@@ -217,6 +217,57 @@ def lint_vscode_light(palette):
         print("\n".join(problems))
         return False
     print(f"LINT: light VS Code theme OK ({len(theme['colors'])} UI keys, light palette only, tokens at 4.5:1 or more)")
+    return True
+
+
+# ---------- VS Code key check ----------
+
+VSCODE_APP_DIRS = [
+    Path("/usr/share/code/resources/app"),
+    Path("/opt/visual-studio-code/resources/app"),
+    Path("/usr/lib/code/resources/app"),
+    Path("/Applications/Visual Studio Code.app/Contents/Resources/app"),
+]
+
+
+def vscode_color_ids():
+    """Color ids that the installed VS Code registers, or None when no VS Code is found.
+
+    MAGNOLIA_VSCODE_APP overrides the search (the resources/app directory)."""
+    import os
+    dirs = [Path(os.environ["MAGNOLIA_VSCODE_APP"])] if "MAGNOLIA_VSCODE_APP" in os.environ else VSCODE_APP_DIRS
+    app = next((d for d in dirs if (d / "out/vs/workbench/workbench.desktop.main.js").exists()), None)
+    if app is None:
+        return None, None
+    src = (app / "out/vs/workbench/workbench.desktop.main.js").read_text(errors="replace")
+    # registerColor is minified; find its name from a color every release registers.
+    alias = re.search(r'([A-Za-z_$][\w$]{0,3})\("editor\.background",\{', src).group(1)
+    ids = set(re.findall(r'(?<![\w$.])' + re.escape(alias) + r'\("([a-zA-Z][\w.-]*)",', src))
+    ids |= set(re.findall(r'"(terminal\.ansi[A-Za-z]+)"', src))
+    for pj in list((app / "extensions").glob("*/package.json")) + list((Path.home() / ".vscode/extensions").glob("*/package.json")):
+        try:
+            contributes = json.loads(pj.read_text()).get("contributes", {})
+        except (ValueError, OSError):
+            continue
+        ids |= {c["id"] for c in contributes.get("colors", []) or [] if isinstance(c, dict) and "id" in c}
+    version = json.loads((app / "package.json").read_text()).get("version", "?")
+    return ids, version
+
+
+def lint_vscode_keys(palette):
+    """Every UI key of the dark theme must be a color that VS Code (or an allowed extension) registers."""
+    ids, version = vscode_color_ids()
+    if ids is None:
+        print("LINT: VS Code keys skipped (no VS Code found; set MAGNOLIA_VSCODE_APP)")
+        return True
+    prefixes = tuple(palette["lint"].get("extensionKeyPrefixes", []))
+    theme = json.loads(THEME_PATH.read_text())
+    unknown = [k for k in theme["colors"] if k not in ids and not k.startswith(prefixes)]
+    if unknown:
+        print(f"LINT: keys that VS Code {version} does not register (obsolete or misspelled):")
+        print("\n".join(f"  {k}" for k in unknown))
+        return False
+    print(f"LINT: VS Code keys OK (all registered by VS Code {version} or an allowed extension)")
     return True
 
 
@@ -1056,6 +1107,7 @@ def emit_readme(palette):
 def main():
     palette = load_palette()
     ok = lint(palette)
+    ok = lint_vscode_keys(palette) and ok
     konsole = emit_konsole(palette)
     ghostty = emit_ghostty(palette)
     kde = emit_kde(palette)
