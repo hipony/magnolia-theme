@@ -2,7 +2,7 @@
 """Magnolia theme generator.
 
 - Lints the VS Code theme against palette/palette.json (no stray colors)
-- Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, and a Mailspring theme into exports/
+- Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, a Mailspring theme, and a T3 Code theme into exports/
 - Regenerates the palette table in README.md
 
 Zero dependencies, Python 3.8+. Run: python3 tools/generate.py
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette" / "palette.json"
 THEME_PATH = ROOT / "themes" / "Magnolia Theme-color-theme.json"
 README_PATH = ROOT / "README.md"
+T3CODE_CSS_PATH = ROOT / "tools" / "t3code.css"
 EXPORTS = ROOT / "exports"
 
 README_START = "<!-- generated:palette:start -->"
@@ -28,6 +29,7 @@ README_END = "<!-- generated:palette:end -->"
 def load_palette():
     p = json.loads(PALETTE_PATH.read_text())
     p["_by_name"] = {name: entry["hex"] for name, entry in p["colors"].items()}
+    p["_light_by_name"] = {name: entry["hex"] for name, entry in p["light"].items()}
     return p
 
 
@@ -237,6 +239,24 @@ def lint_exports(palette):
                 problems.append(f"  gtk/{rel}: #{hx} should have been remapped (regenerate)")
             elif hx not in allowed_hex and hx not in GTK_BENIGN:
                 problems.append(f"  gtk/{rel}: stray #{hx}")
+
+    t3_path = EXPORTS / "t3code" / f"{palette['t3code']['id']}.json"
+    t3_doc = json.loads(t3_path.read_text())
+    light_hex = {h.lstrip("#").lower() for h in palette["_light_by_name"].values()}
+    css_root = re.search(r":root:not\(\.dark\) \{(.*?)\}", t3_doc["css"], re.S).group(1)
+    css_dark = re.search(r"\.dark \{(.*?)\}", t3_doc["css"], re.S).group(1)
+    css_rest = t3_doc["css"].split("}\n", 2)[2]
+    checks = [
+        ("dark colors", json.dumps([t3_doc["canvas"], t3_doc["accent"], t3_doc["colors"]]), allowed_hex),
+        ("dark css", css_dark, allowed_hex),
+        ("light variant", json.dumps(t3_doc["variants"]["light"]), light_hex),
+        ("light css", css_root, light_hex),
+        ("css template", css_rest, set()),
+    ]
+    for label, text, allowed in checks:
+        for hx in {m.lower() for m in re.findall(r"#([0-9a-fA-F]{6})", text)}:
+            if hx not in allowed:
+                problems.append(f"  t3code/{t3_path.name} ({label}): #{hx} is not a palette color")
 
     if problems:
         print("LINT: exports deviate from the palette:")
@@ -564,6 +584,41 @@ def emit_opencode(palette):
     return out
 
 
+# ---------- T3 Code ----------
+
+def t3_color(ref, value):
+    """Resolve 'name' or 'name/aa' (two-digit hex alpha) against a name->hex map."""
+    name, _, alpha = value.partition("/")
+    return ref[name] + alpha
+
+
+def emit_t3code(palette):
+    p = palette
+    t3 = p["t3code"]
+    dark, light = p["_by_name"], p["_light_by_name"]
+
+    def var_block(selector, ref, mode):
+        lines = [f"  --magnolia-{key}: {t3_color(ref, v[mode])};" for key, v in t3["cssVars"].items()]
+        return selector + " {\n" + "\n".join(lines) + "\n}\n"
+
+    css = (var_block(":root:not(.dark)", light, "light") + var_block(".dark", dark, "dark")
+           + "\n" + T3CODE_CSS_PATH.read_text())
+    colors = {role: t3_color(dark, v) for role, v in t3["dark"].items()}
+    doc = {
+        "name": t3["name"],
+        "appearance": "dark",
+        "canvas": colors["canvas"],
+        "accent": colors["accent"],
+        "colors": colors,
+        "variants": {"light": {role: t3_color(light, v) for role, v in t3["light"].items()}},
+        "css": css,
+    }
+    out = EXPORTS / "t3code" / f"{t3['id']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent="\t") + "\n")
+    return out
+
+
 # ---------- Mailspring ----------
 
 def emit_mailspring(palette):
@@ -838,6 +893,12 @@ def emit_readme(palette):
             name = p["ansi"][key][i]
             rows.append(f"| {variant} | `{name}` | `{ref[name]}` |")
 
+    rows += ["", "Light colors (ported from the blog; used by the light variant of the T3 Code export):",
+             "", "| Color | Hex | Role | Pairs with |", "| --- | --- | --- | --- |"]
+    for name, entry in p["light"].items():
+        pairs = f"`{entry['pairs']}`" if "pairs" in entry else ""
+        rows.append(f"| `{name}` | `{entry['hex']}` | {entry['role']} | {pairs} |")
+
     table = "\n".join(rows)
 
     readme = README_PATH.read_text()
@@ -863,10 +924,11 @@ def main():
     gtk = emit_gtk_theme(palette)
     oc = emit_opencode(palette)
     ms = emit_mailspring(palette)
+    t3 = emit_t3code(palette)
     readme = emit_readme(palette)
     ok = lint_exports(palette) and ok
     print(f"WROTE: {konsole.relative_to(ROOT)}, {ghostty.relative_to(ROOT)}, {kde.relative_to(ROOT)}, {oc.relative_to(ROOT)}")
-    print(f"WROTE: {ms.relative_to(ROOT)}")
+    print(f"WROTE: {ms.relative_to(ROOT)}, {t3.relative_to(ROOT)}")
     print(f"WROTE: {kvantum.relative_to(ROOT)}, {plasma.relative_to(ROOT)}, {gtk.relative_to(ROOT)}")
     if readme:
         print(f"WROTE: {readme.relative_to(ROOT)}")

@@ -175,6 +175,155 @@
 			"role": "ANSI bright cyan"
 		}
 	},
+	"light": {
+		"background": {
+			"hex": "#f6f6f6",
+			"role": "Page background (blog --background)",
+			"pairs": "bg.base"
+		},
+		"window": {
+			"hex": "#f0f0f0",
+			"role": "Panels, code panes, chrome (blog --window)",
+			"pairs": "bg.chrome"
+		},
+		"paper": {
+			"hex": "#fdfdfd",
+			"role": "Paper center, text on the accent (blog --paper)"
+		},
+		"paper-edge": {
+			"hex": "#e8e8e8",
+			"role": "Paper edge, chrome borders (blog --paper-edge)",
+			"pairs": "bg.deep"
+		},
+		"window-border": {
+			"hex": "#cccccc",
+			"role": "Borders (blog --window-border)",
+			"pairs": "border"
+		},
+		"text": {
+			"hex": "#1a1a1a",
+			"role": "Base text (blog --text)",
+			"pairs": "fg.bright"
+		},
+		"text-soft": {
+			"hex": "#4f4f4f",
+			"role": "Soft text: decks, teasers (blog --text-soft)"
+		},
+		"text-second": {
+			"hex": "#666666",
+			"role": "Secondary labels (blog --text-second)",
+			"pairs": "fg.muted"
+		},
+		"text-faint": {
+			"hex": "#808080",
+			"role": "Faint text, placeholders (blog --text-faint)",
+			"pairs": "fg.faint"
+		},
+		"accent-soft": {
+			"hex": "#ffd1da",
+			"role": "Bold band, hover and selection fills (blog --accent-soft)",
+			"pairs": "fg"
+		},
+		"accent-mark": {
+			"hex": "#ff90bc",
+			"role": "Marks: callout diamond (blog --accent-mark)",
+			"pairs": "punch"
+		},
+		"link-mark": {
+			"hex": "#d6407a",
+			"role": "Link underline (blog --link-mark)",
+			"pairs": "punch"
+		},
+		"rose": {
+			"hex": "#b0306a",
+			"role": "UI accent; chip rose (blog .tc-rose)",
+			"pairs": "punch"
+		},
+		"gold": {
+			"hex": "#7d5c0b",
+			"role": "Warnings; chip gold (blog .tc-gold)",
+			"pairs": "sand"
+		},
+		"jade": {
+			"hex": "#2f6e3a",
+			"role": "Success, updates; chip jade (blog .tc-jade)",
+			"pairs": "green"
+		},
+		"sky": {
+			"hex": "#1d6a80",
+			"role": "Chip sky (blog .tc-sky)",
+			"pairs": "sky"
+		},
+		"lilac": {
+			"hex": "#6a4fb3",
+			"role": "Chip lilac (blog .tc-lilac)",
+			"pairs": "lilac"
+		},
+		"ember": {
+			"hex": "#9e4316",
+			"role": "Chip ember (blog .tc-ember)"
+		},
+		"red-light": {
+			"hex": "#a14260",
+			"role": "Errors: hue of red, 5.3:1 on window",
+			"pairs": "red"
+		},
+		"hl-comment": {
+			"hex": "#84617e",
+			"role": "Comments (blog --hl-comment)",
+			"pairs": "comment"
+		},
+		"hl-keyword": {
+			"hex": "#983461",
+			"role": "Keywords (blog --hl-keyword)",
+			"pairs": "punch"
+		},
+		"hl-control": {
+			"hex": "#6b464e",
+			"role": "Control keywords, types (blog --hl-control, --hl-type)",
+			"pairs": "fg"
+		},
+		"hl-operator": {
+			"hex": "#524c41",
+			"role": "Operators (blog --hl-operator)",
+			"pairs": "cream"
+		},
+		"hl-string": {
+			"hex": "#3b602c",
+			"role": "Strings, constants (blog --hl-string, --hl-constant)",
+			"pairs": "green"
+		},
+		"hl-escape": {
+			"hex": "#704565",
+			"role": "Escapes (blog --hl-escape)",
+			"pairs": "petal"
+		},
+		"hl-function": {
+			"hex": "#63528b",
+			"role": "Functions (blog --hl-function)",
+			"pairs": "lilac"
+		},
+		"hl-parameter": {
+			"hex": "#734a17",
+			"role": "Parameters (blog --hl-parameter)",
+			"pairs": "peach"
+		},
+		"hl-preprocessor": {
+			"hex": "#5b4751",
+			"role": "Preprocessor, attributes (blog --hl-preprocessor, --hl-attribute)",
+			"pairs": "blush"
+		},
+		"hl-tag": {
+			"hex": "#6f5658",
+			"role": "Tags (blog --hl-tag)",
+			"pairs": "taupe"
+		},
+		"hl-punctuation": {
+			"hex": "#7e666a",
+			"role": "Punctuation (blog --hl-punctuation)",
+			"pairs": "fg.rose"
+		}
+	},
 	"ansi": {
 		"normal": [
 			"ansi.black",
@@ -711,6 +860,154 @@
 		"textInverse": "bg.base",
 		"textMuted": "fg.muted",
 		"deep": "bg.deep"
+	},
+	"t3code": {
+		"id": "magnolia",
+		"name": "Magnolia",
+		"dark": {
+			"canvas": "bg.base",
+			"chrome": "bg.chrome",
+			"toolbar": "bg.chrome",
+			"toolbarForeground": "fg",
+			"toolbarBorder": "bg.deep",
+			"toolbarControl": "fg/20",
+			"toolbarControlForeground": "fg",
+			"toolbarControlHover": "fg/30",
+			"surface": "bg.base",
+			"surfaceRaised": "bg.chrome",
+			"surfaceOverlay": "bg.chrome",
+			"text": "fg.bright",
+			"textMuted": "fg.muted",
+			"border": "border",
+			"input": "bg.chrome",
+			"focus": "fg",
+			"accent": "fg",
+			"accentForeground": "bg.chrome",
+			"secondary": "fg/20",
+			"secondaryForeground": "fg",
+			"muted": "bg.chrome",
+			"mutedForeground": "fg.muted",
+			"placeholder": "fg.faint",
+			"secondaryLabel": "fg.muted",
+			"iconMuted": "fg.muted",
+			"error": "red",
+			"errorForeground": "bg.base",
+			"errorSurface": "red/26",
+			"warning": "sand",
+			"warningForeground": "bg.base",
+			"warningSurface": "sand/26",
+			"update": "green",
+			"updateForeground": "bg.base",
+			"updateSurface": "green/26",
+			"accentSurface": "fg/20",
+			"accentSurfaceForeground": "fg",
+			"messageSurface": "bg.chrome",
+			"messageForeground": "fg.bright",
+			"messageAction": "fg/20",
+			"messageActionForeground": "fg",
+			"messageActionHover": "fg/30",
+			"codeBackground": "bg.deep",
+			"codeForeground": "mint",
+			"searchMatchBackground": "fg/30",
+			"searchMatchForeground": "fg.bright",
+			"searchMatchActiveBackground": "fg/50",
+			"searchMatchActiveForeground": "fg.bright",
+			"sidebar": "bg.chrome",
+			"sidebarForeground": "fg",
+			"sidebarMutedForeground": "fg.muted",
+			"sidebarControlSurface": "fg/20",
+			"sidebarRowHover": "fg/20",
+			"sidebarRowActive": "fg/30",
+			"sidebarRowSelected": "fg/50",
+			"sidebarBorder": "bg.deep",
+			"terminalBackground": "bg.base",
+			"terminalForeground": "fg",
+			"terminalCursor": "rosewater",
+			"terminalSelection": "fg/50",
+			"terminalScrollbar": "fg/20",
+			"terminalScrollbarHover": "fg.faint"
+		},
+		"light": {
+			"canvas": "background",
+			"chrome": "window",
+			"toolbar": "window",
+			"toolbarForeground": "text",
+			"toolbarBorder": "paper-edge",
+			"toolbarControl": "accent-soft/66",
+			"toolbarControlForeground": "text",
+			"toolbarControlHover": "accent-soft/b3",
+			"surface": "background",
+			"surfaceRaised": "window",
+			"surfaceOverlay": "window",
+			"text": "text",
+			"textMuted": "text-second",
+			"border": "window-border",
+			"input": "window",
+			"focus": "text",
+			"accent": "rose",
+			"accentForeground": "paper",
+			"secondary": "accent-soft/66",
+			"secondaryForeground": "text",
+			"muted": "window",
+			"mutedForeground": "text-second",
+			"placeholder": "text-faint",
+			"secondaryLabel": "text-second",
+			"iconMuted": "text-second",
+			"error": "red-light",
+			"errorForeground": "paper",
+			"errorSurface": "red-light/26",
+			"warning": "gold",
+			"warningForeground": "paper",
+			"warningSurface": "gold/26",
+			"update": "jade",
+			"updateForeground": "paper",
+			"updateSurface": "jade/26",
+			"accentSurface": "accent-soft/66",
+			"accentSurfaceForeground": "text",
+			"messageSurface": "window",
+			"messageForeground": "text",
+			"messageAction": "accent-soft/66",
+			"messageActionForeground": "text",
+			"messageActionHover": "accent-soft/b3",
+			"codeBackground": "window",
+			"codeForeground": "text",
+			"searchMatchBackground": "accent-soft/b3",
+			"searchMatchForeground": "text",
+			"searchMatchActiveBackground": "accent-soft",
+			"searchMatchActiveForeground": "text",
+			"sidebar": "window",
+			"sidebarForeground": "text",
+			"sidebarMutedForeground": "text-second",
+			"sidebarControlSurface": "accent-soft/66",
+			"sidebarRowHover": "accent-soft/66",
+			"sidebarRowActive": "accent-soft/b3",
+			"sidebarRowSelected": "accent-soft",
+			"sidebarBorder": "paper-edge",
+			"terminalBackground": "background",
+			"terminalForeground": "text",
+			"terminalCursor": "text-soft",
+			"terminalSelection": "accent-soft",
+			"terminalScrollbar": "accent-soft/66",
+			"terminalScrollbarHover": "text-faint"
+		},
+		"cssVars": {
+			"bullet": {
+				"dark": "fg.bright",
+				"light": "text"
+			},
+			"link": {
+				"dark": "punch",
+				"light": "link-mark"
+			},
+			"band": {
+				"dark": "punch/47",
+				"light": "accent-soft/cc"
+			},
+			"focus": {
+				"dark": "fg.bright",
+				"light": "text"
+			}
+		}
 	},
 	"lint": {
 		"allowlist": [

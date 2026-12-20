@@ -94,6 +94,41 @@ Terminal mapping (ANSI 16, shared by the VS Code terminal, Konsole and Ghostty e
 | 7 | `fg.muted` | `#9D8EA4` |
 | 15 (bright white) | `fg.bright` | `#FFEBEF` |
 
+Light colors (ported from the blog; used by the light variant of the T3 Code export):
+
+| Color | Hex | Role | Pairs with |
+| --- | --- | --- | --- |
+| `background` | `#f6f6f6` | Page background (blog --background) | `bg.base` |
+| `window` | `#f0f0f0` | Panels, code panes, chrome (blog --window) | `bg.chrome` |
+| `paper` | `#fdfdfd` | Paper center, text on the accent (blog --paper) |  |
+| `paper-edge` | `#e8e8e8` | Paper edge, chrome borders (blog --paper-edge) | `bg.deep` |
+| `window-border` | `#cccccc` | Borders (blog --window-border) | `border` |
+| `text` | `#1a1a1a` | Base text (blog --text) | `fg.bright` |
+| `text-soft` | `#4f4f4f` | Soft text: decks, teasers (blog --text-soft) |  |
+| `text-second` | `#666666` | Secondary labels (blog --text-second) | `fg.muted` |
+| `text-faint` | `#808080` | Faint text, placeholders (blog --text-faint) | `fg.faint` |
+| `accent-soft` | `#ffd1da` | Bold band, hover and selection fills (blog --accent-soft) | `fg` |
+| `accent-mark` | `#ff90bc` | Marks: callout diamond (blog --accent-mark) | `punch` |
+| `link-mark` | `#d6407a` | Link underline (blog --link-mark) | `punch` |
+| `rose` | `#b0306a` | UI accent; chip rose (blog .tc-rose) | `punch` |
+| `gold` | `#7d5c0b` | Warnings; chip gold (blog .tc-gold) | `sand` |
+| `jade` | `#2f6e3a` | Success, updates; chip jade (blog .tc-jade) | `green` |
+| `sky` | `#1d6a80` | Chip sky (blog .tc-sky) | `sky` |
+| `lilac` | `#6a4fb3` | Chip lilac (blog .tc-lilac) | `lilac` |
+| `ember` | `#9e4316` | Chip ember (blog .tc-ember) |  |
+| `red-light` | `#a14260` | Errors: hue of red, 5.3:1 on window | `red` |
+| `hl-comment` | `#84617e` | Comments (blog --hl-comment) | `comment` |
+| `hl-keyword` | `#983461` | Keywords (blog --hl-keyword) | `punch` |
+| `hl-control` | `#6b464e` | Control keywords, types (blog --hl-control, --hl-type) | `fg` |
+| `hl-operator` | `#524c41` | Operators (blog --hl-operator) | `cream` |
+| `hl-string` | `#3b602c` | Strings, constants (blog --hl-string, --hl-constant) | `green` |
+| `hl-escape` | `#704565` | Escapes (blog --hl-escape) | `petal` |
+| `hl-function` | `#63528b` | Functions (blog --hl-function) | `lilac` |
+| `hl-parameter` | `#734a17` | Parameters (blog --hl-parameter) | `peach` |
+| `hl-preprocessor` | `#5b4751` | Preprocessor, attributes (blog --hl-preprocessor, --hl-attribute) | `blush` |
+| `hl-tag` | `#6f5658` | Tags (blog --hl-tag) | `taupe` |
+| `hl-punctuation` | `#7e666a` | Punctuation (blog --hl-punctuation) | `fg.rose` |
+
 <!-- generated:palette:end -->
 
 ## Other apps
@@ -105,6 +140,7 @@ Terminal mapping (ANSI 16, shared by the VS Code terminal, Konsole and Ghostty e
 - **Konsole**: copy [`exports/konsole/Magnolia.colorscheme`](exports/konsole/Magnolia.colorscheme) to `~/.local/share/konsole/`
 - **Ghostty**: add `config-file = <repo>/exports/ghostty/Magnolia.ghostty` to `~/.config/ghostty/config` (or `config.ghostty` on Ghostty 1.2+)
 - **opencode**: copy [`exports/opencode/magnolia.json`](exports/opencode/magnolia.json) to `~/.config/opencode/themes/`, restart opencode, then select via `/theme`
+- **T3 Code**: ask a T3 Code agent to apply [`exports/t3code/magnolia.json`](exports/t3code/magnolia.json) with `t3_theme_set` as theme id `magnolia` (light and dark variants; set the appearance to *system* to follow the OS)
 - **Mailspring**: copy [`exports/mailspring/ui-magnolia`](exports/mailspring/ui-magnolia) to `~/.config/Mailspring/packages/`, restart Mailspring, then select "Magnolia" in *Preferences → Appearance → Theme* (accent: petal, independent of the system selection color)
 
 ## License
