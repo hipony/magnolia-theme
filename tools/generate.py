@@ -864,6 +864,16 @@ GROUPS = [
 ]
 
 
+LIGHT_GROUPS = [
+    ("Backgrounds", ["background", "window", "paper", "paper-edge"]),
+    ("Text & neutrals", ["text", "text-soft", "text-second", "text-faint", "window-border"]),
+    ("Accents", ["accent-soft", "accent-mark", "link-mark", "rose", "red-light", "gold", "jade", "sky",
+                 "lilac", "ember"]),
+    ("Syntax", ["hl-comment", "hl-keyword", "hl-control", "hl-operator", "hl-string", "hl-escape",
+                "hl-function", "hl-parameter", "hl-preprocessor", "hl-tag", "hl-punctuation"]),
+]
+
+
 def terminal_group(palette):
     """ANSI-only colors: referenced by the ansi mapping but not shown in other groups."""
     listed = {name for _, names in GROUPS for name in names}
@@ -893,11 +903,18 @@ def emit_readme(palette):
             name = p["ansi"][key][i]
             rows.append(f"| {variant} | `{name}` | `{ref[name]}` |")
 
-    rows += ["", "Light colors (ported from the blog; used by the light variant of the T3 Code export):",
+    rows += ["", "### Light palette", "",
+             "The light appearance. Each light color names the dark color it stands for. "
+             "The values first came from the light theme of the hipony blog.",
              "", "| Color | Hex | Role | Pairs with |", "| --- | --- | --- | --- |"]
-    for name, entry in p["light"].items():
-        pairs = f"`{entry['pairs']}`" if "pairs" in entry else ""
-        rows.append(f"| `{name}` | `{entry['hex']}` | {entry['role']} | {pairs} |")
+    listed = [name for _, names in LIGHT_GROUPS for name in names]
+    assert sorted(listed) == sorted(p["light"]), "LIGHT_GROUPS must list every light color once"
+    for title, names in LIGHT_GROUPS:
+        rows.append(f"| **{title}** | | | |")
+        for name in names:
+            entry = p["light"][name]
+            pairs = f"`{entry['pairs']}`" if "pairs" in entry else ""
+            rows.append(f"| `{name}` | `{entry['hex']}` | {entry['role']} | {pairs} |")
 
     table = "\n".join(rows)
 

@@ -1,6 +1,6 @@
 {
 	"name": "Magnolia",
-	"description": "Dark theme with gentle colors with focus on C++",
+	"description": "Gentle colors with focus on C++: a dark palette and a light palette",
 	"colors": {
 		"bg.base": {
 			"hex": "#11122C",
@@ -178,149 +178,149 @@
 	"light": {
 		"background": {
 			"hex": "#f6f6f6",
-			"role": "Page background (blog --background)",
+			"role": "Base background: page, editor, terminal",
 			"pairs": "bg.base"
 		},
 		"window": {
 			"hex": "#f0f0f0",
-			"role": "Panels, code panes, chrome (blog --window)",
+			"role": "Chrome: side bar, toolbar, panels, code blocks",
 			"pairs": "bg.chrome"
 		},
 		"paper": {
 			"hex": "#fdfdfd",
-			"role": "Paper center, text on the accent (blog --paper)"
+			"role": "Lightest surface; text on the accent"
 		},
 		"paper-edge": {
 			"hex": "#e8e8e8",
-			"role": "Paper edge, chrome borders (blog --paper-edge)",
+			"role": "Darker than window: chrome borders",
 			"pairs": "bg.deep"
 		},
 		"window-border": {
 			"hex": "#cccccc",
-			"role": "Borders (blog --window-border)",
+			"role": "Contrast borders",
 			"pairs": "border"
 		},
 		"text": {
 			"hex": "#1a1a1a",
-			"role": "Base text (blog --text)",
+			"role": "Base text",
 			"pairs": "fg.bright"
 		},
 		"text-soft": {
 			"hex": "#4f4f4f",
-			"role": "Soft text: decks, teasers (blog --text-soft)"
+			"role": "Soft text: summaries, the terminal cursor"
 		},
 		"text-second": {
 			"hex": "#666666",
-			"role": "Secondary labels (blog --text-second)",
+			"role": "Secondary labels, muted text",
 			"pairs": "fg.muted"
 		},
 		"text-faint": {
 			"hex": "#808080",
-			"role": "Faint text, placeholders (blog --text-faint)",
+			"role": "Faint text, placeholders",
 			"pairs": "fg.faint"
 		},
 		"accent-soft": {
 			"hex": "#ffd1da",
-			"role": "Bold band, hover and selection fills (blog --accent-soft)",
+			"role": "Pale magnolia pink: highlight band, hover and selection fills",
 			"pairs": "fg"
 		},
 		"accent-mark": {
 			"hex": "#ff90bc",
-			"role": "Marks: callout diamond (blog --accent-mark)",
+			"role": "Punch pink: small marks and diamonds",
 			"pairs": "punch"
 		},
 		"link-mark": {
 			"hex": "#d6407a",
-			"role": "Link underline (blog --link-mark)",
+			"role": "Link underline",
 			"pairs": "punch"
 		},
 		"rose": {
 			"hex": "#b0306a",
-			"role": "UI accent; chip rose (blog .tc-rose)",
+			"role": "UI accent: buttons, focus fills; rose tag",
 			"pairs": "punch"
 		},
 		"gold": {
 			"hex": "#7d5c0b",
-			"role": "Warnings; chip gold (blog .tc-gold)",
+			"role": "Warnings; gold tag",
 			"pairs": "sand"
 		},
 		"jade": {
 			"hex": "#2f6e3a",
-			"role": "Success, updates; chip jade (blog .tc-jade)",
+			"role": "Success, updates; jade tag",
 			"pairs": "green"
 		},
 		"sky": {
 			"hex": "#1d6a80",
-			"role": "Chip sky (blog .tc-sky)",
+			"role": "Info; sky tag",
 			"pairs": "sky"
 		},
 		"lilac": {
 			"hex": "#6a4fb3",
-			"role": "Chip lilac (blog .tc-lilac)",
+			"role": "Lilac tag",
 			"pairs": "lilac"
 		},
 		"ember": {
 			"hex": "#9e4316",
-			"role": "Chip ember (blog .tc-ember)"
+			"role": "Ember tag"
 		},
 		"red-light": {
 			"hex": "#a14260",
-			"role": "Errors: hue of red, 5.3:1 on window",
+			"role": "Errors: the hue of red, 5.3:1 on window",
 			"pairs": "red"
 		},
 		"hl-comment": {
 			"hex": "#84617e",
-			"role": "Comments (blog --hl-comment)",
+			"role": "Comments",
 			"pairs": "comment"
 		},
 		"hl-keyword": {
 			"hex": "#983461",
-			"role": "Keywords (blog --hl-keyword)",
+			"role": "Keywords",
 			"pairs": "punch"
 		},
 		"hl-control": {
 			"hex": "#6b464e",
-			"role": "Control keywords, types (blog --hl-control, --hl-type)",
+			"role": "Control keywords, types",
 			"pairs": "fg"
 		},
 		"hl-operator": {
 			"hex": "#524c41",
-			"role": "Operators (blog --hl-operator)",
+			"role": "Operators",
 			"pairs": "cream"
 		},
 		"hl-string": {
 			"hex": "#3b602c",
-			"role": "Strings, constants (blog --hl-string, --hl-constant)",
+			"role": "Strings, numbers, constants",
 			"pairs": "green"
 		},
 		"hl-escape": {
 			"hex": "#704565",
-			"role": "Escapes (blog --hl-escape)",
+			"role": "Escapes, format placeholders",
 			"pairs": "petal"
 		},
 		"hl-function": {
 			"hex": "#63528b",
-			"role": "Functions (blog --hl-function)",
+			"role": "Functions",
 			"pairs": "lilac"
 		},
 		"hl-parameter": {
 			"hex": "#734a17",
-			"role": "Parameters (blog --hl-parameter)",
+			"role": "Parameters",
 			"pairs": "peach"
 		},
 		"hl-preprocessor": {
 			"hex": "#5b4751",
-			"role": "Preprocessor, attributes (blog --hl-preprocessor, --hl-attribute)",
+			"role": "Preprocessor directives, attributes",
 			"pairs": "blush"
 		},
 		"hl-tag": {
 			"hex": "#6f5658",
-			"role": "Tags (blog --hl-tag)",
+			"role": "Tags",
 			"pairs": "taupe"
 		},
 		"hl-punctuation": {
 			"hex": "#7e666a",
-			"role": "Punctuation (blog --hl-punctuation)",
+			"role": "Punctuation",
 			"pairs": "fg.rose"
 		}
 	},

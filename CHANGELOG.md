@@ -2,6 +2,13 @@
 
 All notable changes to the "magnolia-theme" extension will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Light palette (`light` in `palette/palette.json`): backgrounds, text, accents and syntax colors for a light appearance; each light color names the dark color it pairs with
+- T3 Code theme (`exports/t3code/magnolia.json`) with a dark and a light variant, colors and a CSS layer generated from the palette and linted against it
+
 ## [0.3.2] - 2026-09-05
 
 ### Changed

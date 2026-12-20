@@ -6,7 +6,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github&colorA=17183B&colorB=FFD1DA&style=for-the-badge)](https://github.com/hipony/magnolia-theme)[![License](https://img.shields.io/badge/license-BSL-blue.svg?colorA=17183B&colorB=DCE5E0&style=for-the-badge)](https://opensource.org/licenses/BSL-1.0)
 
-A dark theme with gentle colors with focus on C++.
+A dark theme with gentle colors with focus on C++. The palette also has a light appearance, used by apps that follow the system light or dark setting (T3 Code).
 
 ## Preview
 
@@ -19,7 +19,7 @@ A dark theme with gentle colors with focus on C++.
 
 ## Palette
 
-The palette in [`palette/palette.json`](palette/palette.json) is the source of truth. `python3 tools/generate.py` lints the VS Code theme against it and regenerates the exports below.
+The palette in [`palette/palette.json`](palette/palette.json) is the source of truth for both appearances: `colors` holds the dark palette, `light` the light palette. `python3 tools/generate.py` lints the VS Code theme against it and regenerates the exports below.
 
 <!-- generated:palette:start -->
 
@@ -94,40 +94,46 @@ Terminal mapping (ANSI 16, shared by the VS Code terminal, Konsole and Ghostty e
 | 7 | `fg.muted` | `#9D8EA4` |
 | 15 (bright white) | `fg.bright` | `#FFEBEF` |
 
-Light colors (ported from the blog; used by the light variant of the T3 Code export):
+### Light palette
+
+The light appearance. Each light color names the dark color it stands for. The values first came from the light theme of the hipony blog.
 
 | Color | Hex | Role | Pairs with |
 | --- | --- | --- | --- |
-| `background` | `#f6f6f6` | Page background (blog --background) | `bg.base` |
-| `window` | `#f0f0f0` | Panels, code panes, chrome (blog --window) | `bg.chrome` |
-| `paper` | `#fdfdfd` | Paper center, text on the accent (blog --paper) |  |
-| `paper-edge` | `#e8e8e8` | Paper edge, chrome borders (blog --paper-edge) | `bg.deep` |
-| `window-border` | `#cccccc` | Borders (blog --window-border) | `border` |
-| `text` | `#1a1a1a` | Base text (blog --text) | `fg.bright` |
-| `text-soft` | `#4f4f4f` | Soft text: decks, teasers (blog --text-soft) |  |
-| `text-second` | `#666666` | Secondary labels (blog --text-second) | `fg.muted` |
-| `text-faint` | `#808080` | Faint text, placeholders (blog --text-faint) | `fg.faint` |
-| `accent-soft` | `#ffd1da` | Bold band, hover and selection fills (blog --accent-soft) | `fg` |
-| `accent-mark` | `#ff90bc` | Marks: callout diamond (blog --accent-mark) | `punch` |
-| `link-mark` | `#d6407a` | Link underline (blog --link-mark) | `punch` |
-| `rose` | `#b0306a` | UI accent; chip rose (blog .tc-rose) | `punch` |
-| `gold` | `#7d5c0b` | Warnings; chip gold (blog .tc-gold) | `sand` |
-| `jade` | `#2f6e3a` | Success, updates; chip jade (blog .tc-jade) | `green` |
-| `sky` | `#1d6a80` | Chip sky (blog .tc-sky) | `sky` |
-| `lilac` | `#6a4fb3` | Chip lilac (blog .tc-lilac) | `lilac` |
-| `ember` | `#9e4316` | Chip ember (blog .tc-ember) |  |
-| `red-light` | `#a14260` | Errors: hue of red, 5.3:1 on window | `red` |
-| `hl-comment` | `#84617e` | Comments (blog --hl-comment) | `comment` |
-| `hl-keyword` | `#983461` | Keywords (blog --hl-keyword) | `punch` |
-| `hl-control` | `#6b464e` | Control keywords, types (blog --hl-control, --hl-type) | `fg` |
-| `hl-operator` | `#524c41` | Operators (blog --hl-operator) | `cream` |
-| `hl-string` | `#3b602c` | Strings, constants (blog --hl-string, --hl-constant) | `green` |
-| `hl-escape` | `#704565` | Escapes (blog --hl-escape) | `petal` |
-| `hl-function` | `#63528b` | Functions (blog --hl-function) | `lilac` |
-| `hl-parameter` | `#734a17` | Parameters (blog --hl-parameter) | `peach` |
-| `hl-preprocessor` | `#5b4751` | Preprocessor, attributes (blog --hl-preprocessor, --hl-attribute) | `blush` |
-| `hl-tag` | `#6f5658` | Tags (blog --hl-tag) | `taupe` |
-| `hl-punctuation` | `#7e666a` | Punctuation (blog --hl-punctuation) | `fg.rose` |
+| **Backgrounds** | | | |
+| `background` | `#f6f6f6` | Base background: page, editor, terminal | `bg.base` |
+| `window` | `#f0f0f0` | Chrome: side bar, toolbar, panels, code blocks | `bg.chrome` |
+| `paper` | `#fdfdfd` | Lightest surface; text on the accent |  |
+| `paper-edge` | `#e8e8e8` | Darker than window: chrome borders | `bg.deep` |
+| **Text & neutrals** | | | |
+| `text` | `#1a1a1a` | Base text | `fg.bright` |
+| `text-soft` | `#4f4f4f` | Soft text: summaries, the terminal cursor |  |
+| `text-second` | `#666666` | Secondary labels, muted text | `fg.muted` |
+| `text-faint` | `#808080` | Faint text, placeholders | `fg.faint` |
+| `window-border` | `#cccccc` | Contrast borders | `border` |
+| **Accents** | | | |
+| `accent-soft` | `#ffd1da` | Pale magnolia pink: highlight band, hover and selection fills | `fg` |
+| `accent-mark` | `#ff90bc` | Punch pink: small marks and diamonds | `punch` |
+| `link-mark` | `#d6407a` | Link underline | `punch` |
+| `rose` | `#b0306a` | UI accent: buttons, focus fills; rose tag | `punch` |
+| `red-light` | `#a14260` | Errors: the hue of red, 5.3:1 on window | `red` |
+| `gold` | `#7d5c0b` | Warnings; gold tag | `sand` |
+| `jade` | `#2f6e3a` | Success, updates; jade tag | `green` |
+| `sky` | `#1d6a80` | Info; sky tag | `sky` |
+| `lilac` | `#6a4fb3` | Lilac tag | `lilac` |
+| `ember` | `#9e4316` | Ember tag |  |
+| **Syntax** | | | |
+| `hl-comment` | `#84617e` | Comments | `comment` |
+| `hl-keyword` | `#983461` | Keywords | `punch` |
+| `hl-control` | `#6b464e` | Control keywords, types | `fg` |
+| `hl-operator` | `#524c41` | Operators | `cream` |
+| `hl-string` | `#3b602c` | Strings, numbers, constants | `green` |
+| `hl-escape` | `#704565` | Escapes, format placeholders | `petal` |
+| `hl-function` | `#63528b` | Functions | `lilac` |
+| `hl-parameter` | `#734a17` | Parameters | `peach` |
+| `hl-preprocessor` | `#5b4751` | Preprocessor directives, attributes | `blush` |
+| `hl-tag` | `#6f5658` | Tags | `taupe` |
+| `hl-punctuation` | `#7e666a` | Punctuation | `fg.rose` |
 
 <!-- generated:palette:end -->
 
