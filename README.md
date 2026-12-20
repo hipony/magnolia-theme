@@ -117,7 +117,7 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `link-mark` | `#d6407a` | Link underline | `punch` |
 | `rose` | `#b0306a` | UI accent: buttons, focus fills; rose tag | `punch` |
 | `red-light` | `#a14260` | Errors: the hue of red, 5.3:1 on window | `red` |
-| `gold` | `#7d5c0b` | Warnings; gold tag | `sand` |
+| `sand` | `#7d5c0b` | Warnings; the gold tag of the blog | `sand` |
 | `jade` | `#2f6e3a` | Success, updates; jade tag | `green` |
 | `sky` | `#1d6a80` | Info; sky tag | `sky` |
 | `lilac` | `#6a4fb3` | Lilac tag | `lilac` |

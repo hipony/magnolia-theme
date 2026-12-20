@@ -867,7 +867,7 @@ GROUPS = [
 LIGHT_GROUPS = [
     ("Backgrounds", ["background", "window", "paper", "paper-edge"]),
     ("Text & neutrals", ["text", "text-soft", "text-second", "text-faint", "window-border"]),
-    ("Accents", ["accent-soft", "accent-mark", "link-mark", "rose", "red-light", "gold", "jade", "sky",
+    ("Accents", ["accent-soft", "accent-mark", "link-mark", "rose", "red-light", "sand", "jade", "sky",
                  "lilac", "ember"]),
     ("Syntax", ["hl-comment", "hl-keyword", "hl-control", "hl-operator", "hl-string", "hl-escape",
                 "hl-function", "hl-parameter", "hl-preprocessor", "hl-tag", "hl-punctuation"]),

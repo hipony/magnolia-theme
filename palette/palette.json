@@ -239,9 +239,9 @@
 			"role": "UI accent: buttons, focus fills; rose tag",
 			"pairs": "punch"
 		},
-		"gold": {
+		"sand": {
 			"hex": "#7d5c0b",
-			"role": "Warnings; gold tag",
+			"role": "Warnings; the gold tag of the blog",
 			"pairs": "sand"
 		},
 		"jade": {
@@ -956,9 +956,9 @@
 			"error": "red-light",
 			"errorForeground": "paper",
 			"errorSurface": "red-light/26",
-			"warning": "gold",
+			"warning": "sand",
 			"warningForeground": "paper",
-			"warningSurface": "gold/26",
+			"warningSurface": "sand/26",
 			"update": "jade",
 			"updateForeground": "paper",
 			"updateSurface": "jade/26",
