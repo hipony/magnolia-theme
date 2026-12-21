@@ -186,6 +186,15 @@ def contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
+def blend(color, background):
+    """Return the opaque #rrggbb of a color with optional alpha on an opaque background."""
+    top, alpha = hex_base(color)
+    under, _ = hex_base(background)
+    a = int(alpha or "ff", 16) / 255
+    return "#" + "".join(
+        f"{round(int(top[i:i + 2], 16) * a + int(under[i:i + 2], 16) * (1 - a)):02x}" for i in (0, 2, 4))
+
+
 def lint_vscode_light(palette):
     theme = json.loads(LIGHT_THEME_PATH.read_text())
     allowed = {hex_base(h)[0] for h in palette["_light_by_name"].values()}
@@ -423,6 +432,16 @@ def lint_exports(palette):
         for hx in {m.lower() for m in re.findall(r"#([0-9a-fA-F]{6})", text)}:
             if hx not in allowed:
                 problems.append(f"  t3code/{t3_path.name} ({label}): #{hx} is not a palette color")
+
+    # T3 Code draws <status>Foreground as text on the canvas and on the status tint, not on a solid fill.
+    for label, colors in (("dark", t3_doc["colors"]), ("light", t3_doc["variants"]["light"])):
+        for status in ("error", "warning", "update"):
+            text = colors[f"{status}Foreground"]
+            for role in ("canvas", "surfaceRaised", f"{status}Surface"):
+                ratio = contrast(text, blend(colors[role], colors["canvas"]))
+                if ratio < 4.5:
+                    problems.append(f"  t3code/{t3_path.name} ({label}): {status}Foreground {text}: "
+                                    f"{ratio:.2f}:1 on {role}, below 4.5:1")
 
     if problems:
         print("LINT: exports deviate from the palette:")
