@@ -1046,7 +1046,8 @@ GROUPS = [
                          "spinner-trail"]),
     ("Accents", ["red", "mint", "green", "blush", "gold", "sand", "peach", "punch", "dusk", "lilac", "taupe",
                  "cream", "petal", "maroon", "sky", "azure", "periwinkle", "rosewater", "flamingo",
-                 "comment", "rust"]),
+                 "comment", "rust", "ember"]),
+    ("Chart series", ["series-1", "series-2", "series-3", "series-4", "series-5", "series-6"]),
 ]
 
 
@@ -1057,6 +1058,7 @@ LIGHT_GROUPS = [
                  "lilac", "ember"]),
     ("Syntax", ["hl-comment", "hl-keyword", "hl-control", "hl-operator", "hl-string", "hl-escape",
                 "hl-function", "hl-parameter", "hl-preprocessor", "hl-tag", "hl-punctuation"]),
+    ("Chart series", ["series-1", "series-2", "series-3", "series-4", "series-5", "series-6"]),
     ("Terminal (ANSI only)", ["cyan-bright"]),
 ]
 

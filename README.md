@@ -61,6 +61,14 @@ The palette in [`palette/palette.json`](palette/palette.json) is the source of t
 | `flamingo` | `#f2cdcd` | Packages, snippets, GraphQL aliases, math |
 | `comment` | `#A17D9B` | Comments |
 | `rust` | `#AA7477` | C++ preprocessor function names |
+| `ember` | `#ffb08a` | Ember tag |
+| **Chart series** | | |
+| `series-1` | `#1573b8` | Chart series 1 |
+| `series-2` | `#cb7b4c` | Chart series 2 |
+| `series-3` | `#08a89e` | Chart series 3 |
+| `series-4` | `#cd3066` | Chart series 4 |
+| `series-5` | `#8f69fc` | Chart series 5 |
+| `series-6` | `#686f00` | Chart series 6 |
 | **Terminal (ANSI only)** | | |
 | `ansi.black` | `#2b2c52` | ANSI black (velvet surface) |
 | `ansi.green` | `#D4DED9` | ANSI green (grey-tinted mint) |
@@ -124,7 +132,7 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `jade` | `#2f6e3a` | Success, updates; jade tag | `green` |
 | `sky` | `#1d6a80` | Info; sky tag | `sky` |
 | `lilac` | `#6a4fb3` | Lilac tag | `lilac` |
-| `ember` | `#9e4316` | Ember tag |  |
+| `ember` | `#9e4316` | Ember tag | `ember` |
 | **Syntax** | | | |
 | `hl-comment` | `#84617e` | Comments | `comment` |
 | `hl-keyword` | `#983461` | Keywords | `punch` |
@@ -137,6 +145,13 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `hl-preprocessor` | `#5b4751` | Preprocessor directives, attributes | `blush` |
 | `hl-tag` | `#6f5658` | Tags | `taupe` |
 | `hl-punctuation` | `#7e666a` | Punctuation | `fg.rose` |
+| **Chart series** | | | |
+| `series-1` | `#19649e` | Chart series 1 | `series-1` |
+| `series-2` | `#c17549` | Chart series 2 | `series-2` |
+| `series-3` | `#02978d` | Chart series 3 | `series-3` |
+| `series-4` | `#89394e` | Chart series 4 | `series-4` |
+| `series-5` | `#845feb` | Chart series 5 | `series-5` |
+| `series-6` | `#636a01` | Chart series 6 | `series-6` |
 | **Terminal (ANSI only)** | | | |
 | `cyan-bright` | `#426861` | Terminal bright cyan: the hue of ansi.cyan.bright, 5.4:1 on window | `ansi.cyan.bright` |
 

@@ -2,6 +2,13 @@
 
 All notable changes to the "magnolia-theme" extension will be documented in this file.
 
+## [0.6.0] - 2026-12-25
+
+### Added
+
+- Six chart series colors, `series-1` to `series-6`, in the dark and the light palette; they are chosen for color-blind separation
+- The dark `ember` `#ffb08a`, the pair of the light `ember`
+
 ## [0.5.0] - 2026-12-25
 
 ### Added
