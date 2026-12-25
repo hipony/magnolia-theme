@@ -2,6 +2,16 @@
 
 All notable changes to the "magnolia-theme" extension will be documented in this file.
 
+## [0.5.0] - 2026-12-25
+
+### Added
+
+- Neutral colors that hipony-blog uses: the dark `text-soft` `#cbbfd0`, and `spinner-trail` in the dark `#7a7a7a` and the light `#a0a0a0`
+
+### Changed
+
+- Seven dark neutral colors of `palette/palette.json` take the names of the light palette, so one name means one role in both: `bg.base` is `background`, `bg.chrome` is `window`, `bg.deep` is `paper-edge`, `border` is `window-border`, `fg.bright` is `text`, `fg.muted` is `text-second`, `fg.faint` is `text-faint`
+
 ## [0.4.0] - 2026-12-20
 
 ### Added
@@ -9,12 +19,6 @@ All notable changes to the "magnolia-theme" extension will be documented in this
 - Magnolia Light Theme for VS Code (`themes/Magnolia Light-color-theme.json`), generated from the dark theme by the `vscodeLight` rules in `palette/palette.json`: text, fill and token tables map each dark palette color to a light one; every token color reaches 4.5:1 on the editor background (linted)
 - Light terminal mapping (`ansiLight`) and the light bright cyan `cyan-bright` `#426861`
 - Lint check: every UI key of the dark theme must be a color that the installed VS Code registers (`gitlens.*` allowed); skipped when no VS Code is found
-
-- Neutral colors that hipony-blog uses: the dark `text-soft` `#cbbfd0`, and `spinner-trail` in the dark `#7a7a7a` and the light `#a0a0a0`
-
-### Changed
-
-- Seven dark neutral colors of `palette/palette.json` take the names of the light palette, so one name means one role in both: `bg.base` is `background`, `bg.chrome` is `window`, `bg.deep` is `paper-edge`, `border` is `window-border`, `fg.bright` is `text`, `fg.muted` is `text-second`, `fg.faint` is `text-faint`
 
 ### Fixed
 
