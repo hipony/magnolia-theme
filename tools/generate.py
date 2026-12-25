@@ -1041,8 +1041,8 @@ def emit_gtk_theme(palette):
 # ---------- README palette table ----------
 
 GROUPS = [
-    ("Backgrounds", ["bg.base", "bg.chrome", "bg.deep"]),
-    ("Text & neutrals", ["fg", "fg.bright", "fg.bone", "fg.muted", "fg.faint", "fg.rose", "border"]),
+    ("Backgrounds", ["background", "window", "paper-edge"]),
+    ("Text & neutrals", ["fg", "text", "fg.bone", "text-second", "text-faint", "fg.rose", "window-border"]),
     ("Accents", ["red", "mint", "green", "blush", "gold", "sand", "peach", "punch", "dusk", "lilac", "taupe",
                  "cream", "petal", "maroon", "sky", "azure", "periwinkle", "rosewater", "flamingo",
                  "comment", "rust"]),

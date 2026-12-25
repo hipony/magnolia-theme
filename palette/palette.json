@@ -2,15 +2,15 @@
 	"name": "Magnolia",
 	"description": "Gentle colors with focus on C++: a dark palette and a light palette",
 	"colors": {
-		"bg.base": {
+		"background": {
 			"hex": "#11122C",
 			"role": "Editor, panels, widgets, menus"
 		},
-		"bg.chrome": {
+		"window": {
 			"hex": "#17183B",
 			"role": "Activity bar, side bar, status bar, title bar, tab strip"
 		},
-		"bg.deep": {
+		"paper-edge": {
 			"hex": "#0D0E22",
 			"role": "Darker than base: unfocused inactive tabs"
 		},
@@ -18,7 +18,7 @@
 			"hex": "#FFD1DA",
 			"role": "Magnolia pink: default foreground and UI accent; control keywords, types"
 		},
-		"fg.bright": {
+		"text": {
 			"hex": "#FFEBEF",
 			"role": "Near-white pink: base text, variables"
 		},
@@ -26,11 +26,11 @@
 			"hex": "#E8EEEA",
 			"role": "Off-white: decorators, language constants, heading 2"
 		},
-		"fg.muted": {
+		"text-second": {
 			"hex": "#9D8EA4",
 			"role": "Muted mauve: disabled text, secondary labels"
 		},
-		"fg.faint": {
+		"text-faint": {
 			"hex": "#75647C",
 			"role": "Faint: inactive items, ignored files, resolved markers"
 		},
@@ -38,7 +38,7 @@
 			"hex": "#9F868A",
 			"role": "Rose grey: punctuation, brackets, selections, line numbers"
 		},
-		"border": {
+		"window-border": {
 			"hex": "#6E5D75",
 			"role": "Contrast borders, table borders"
 		},
@@ -179,12 +179,12 @@
 		"background": {
 			"hex": "#f6f6f6",
 			"role": "Base background: page, editor, terminal",
-			"pairs": "bg.base"
+			"pairs": "background"
 		},
 		"window": {
 			"hex": "#f0f0f0",
 			"role": "Chrome: side bar, toolbar, panels, code blocks",
-			"pairs": "bg.chrome"
+			"pairs": "window"
 		},
 		"paper": {
 			"hex": "#fdfdfd",
@@ -193,17 +193,17 @@
 		"paper-edge": {
 			"hex": "#e8e8e8",
 			"role": "Darker than window: chrome borders",
-			"pairs": "bg.deep"
+			"pairs": "paper-edge"
 		},
 		"window-border": {
 			"hex": "#cccccc",
 			"role": "Contrast borders",
-			"pairs": "border"
+			"pairs": "window-border"
 		},
 		"text": {
 			"hex": "#1a1a1a",
 			"role": "Base text",
-			"pairs": "fg.bright"
+			"pairs": "text"
 		},
 		"text-soft": {
 			"hex": "#4f4f4f",
@@ -212,12 +212,12 @@
 		"text-second": {
 			"hex": "#666666",
 			"role": "Secondary labels, muted text",
-			"pairs": "fg.muted"
+			"pairs": "text-second"
 		},
 		"text-faint": {
 			"hex": "#808080",
 			"role": "Faint text, placeholders",
-			"pairs": "fg.faint"
+			"pairs": "text-faint"
 		},
 		"accent-soft": {
 			"hex": "#ffd1da",
@@ -338,7 +338,7 @@
 			"ansi.blue",
 			"petal",
 			"ansi.cyan",
-			"fg.muted"
+			"text-second"
 		],
 		"bright": [
 			"ansi.black.bright",
@@ -348,7 +348,7 @@
 			"ansi.blue.bright",
 			"ansi.petal.bright",
 			"ansi.cyan.bright",
-			"fg.bright"
+			"text"
 		]
 	},
 	"ansiLight": {
@@ -374,51 +374,51 @@
 		]
 	},
 	"konsole": {
-		"background": "bg.base",
-		"backgroundIntense": "bg.chrome",
-		"backgroundFaint": "bg.base",
+		"background": "background",
+		"backgroundIntense": "window",
+		"backgroundFaint": "background",
 		"foreground": "fg",
-		"foregroundIntense": "fg.bright",
-		"foregroundFaint": "fg.muted"
+		"foregroundIntense": "text",
+		"foregroundFaint": "text-second"
 	},
 	"ghostty": {
-		"background": "bg.base",
-		"backgroundBright": "bg.chrome",
+		"background": "background",
+		"backgroundBright": "window",
 		"foreground": "fg",
-		"foregroundBright": "fg.bright",
+		"foregroundBright": "text",
 		"cursor": "rosewater",
 		"selectionBackground": "dusk",
-		"selectionForeground": "fg.bright"
+		"selectionForeground": "text"
 	},
 	"kde": {
-		"window": "bg.base",
-		"chrome": "bg.chrome",
-		"deep": "bg.deep",
-		"text": "fg.bright",
-		"textInactive": "fg.muted",
+		"window": "background",
+		"chrome": "window",
+		"deep": "paper-edge",
+		"text": "text",
+		"textInactive": "text-second",
 		"accent": "dusk",
 		"accentText": "taupe",
 		"accentHover": "dusk",
 		"selectionBackground": "dusk",
-		"selectionAlternateBackground": "border",
-		"selectionText": "fg.bright",
+		"selectionAlternateBackground": "window-border",
+		"selectionText": "text",
 		"link": "taupe",
 		"visited": "comment",
 		"negative": "red",
 		"positive": "green",
 		"neutral": "sand",
-		"border": "border",
+		"border": "window-border",
 		"contrast": 4,
-		"wmActiveBackground": "bg.chrome",
-		"wmActiveForeground": "fg.bright",
-		"wmActiveBlend": "border",
-		"wmInactiveBackground": "bg.deep",
-		"wmInactiveForeground": "fg.muted",
-		"wmInactiveBlend": "fg.muted",
-		"headerInactiveBackground": "bg.deep",
-		"headerInactiveAlternate": "bg.chrome",
-		"headerInactiveText": "fg.muted",
-		"headerInactiveTextInactive": "fg.faint"
+		"wmActiveBackground": "window",
+		"wmActiveForeground": "text",
+		"wmActiveBlend": "window-border",
+		"wmInactiveBackground": "paper-edge",
+		"wmInactiveForeground": "text-second",
+		"wmInactiveBlend": "text-second",
+		"headerInactiveBackground": "paper-edge",
+		"headerInactiveAlternate": "window",
+		"headerInactiveText": "text-second",
+		"headerInactiveTextInactive": "text-faint"
 	},
 	"plasmaTheme": {
 		"baseTheme": "/usr/share/plasma/desktoptheme/Orchis-dark",
@@ -426,16 +426,16 @@
 			"colors"
 		],
 		"svgColorMap": {
-			"#1a1a1a": "bg.base",
-			"#333333": "bg.chrome",
+			"#1a1a1a": "background",
+			"#333333": "window",
 			"#4285f4": "dusk",
-			"#dfdfdf": "fg.bright",
+			"#dfdfdf": "text",
 			"#3daee9": "dusk",
 			"#93cee9": "punch",
-			"#31363b": "bg.chrome",
+			"#31363b": "window",
 			"#5294e2": "dusk",
-			"#f5f5f5": "bg.deep",
-			"#fefefe": "bg.deep",
+			"#f5f5f5": "paper-edge",
+			"#fefefe": "paper-edge",
 			"#1a73e8": "dusk",
 			"#8ab4f8": "dusk",
 			"#1E92FF": "dusk",
@@ -443,29 +443,29 @@
 			"#2ecc71": "green",
 			"#ececec": "fg.bone",
 			"#dedede": "fg.bone",
-			"#eff0f1": "fg.bright",
-			"#fcfcfc": "fg.bright",
-			"#ffffff": "fg.bright",
+			"#eff0f1": "text",
+			"#fcfcfc": "text",
+			"#ffffff": "text",
 			"#d1d1d1": "ansi.green",
-			"#212329": "bg.deep",
-			"#282828": "bg.base",
-			"#303030": "bg.chrome",
-			"#4d4d4d": "border",
-			"#545454": "border",
-			"#666666": "fg.faint",
+			"#212329": "paper-edge",
+			"#282828": "background",
+			"#303030": "window",
+			"#4d4d4d": "window-border",
+			"#545454": "window-border",
+			"#666666": "text-faint",
 			"#3daee6": "dusk",
-			"#232629": "bg.chrome",
-			"#242424": "bg.chrome",
-			"#363636": "bg.chrome",
-			"#36393e": "bg.chrome",
-			"#3a3a3a": "bg.chrome",
-			"#464646": "border",
-			"#474747": "border",
-			"#484848": "border",
+			"#232629": "window",
+			"#242424": "window",
+			"#363636": "window",
+			"#36393e": "window",
+			"#3a3a3a": "window",
+			"#464646": "window-border",
+			"#474747": "window-border",
+			"#484848": "window-border",
 			"#565656": "dusk",
 			"#7b7c7e": "dusk",
 			"#f67400": "sand",
-			"#f9f9f9": "fg.bright",
+			"#f9f9f9": "text",
 			"#cccccc": "ansi.green",
 			"#33a0ff": "dusk",
 			"#71dbff": "dusk",
@@ -481,17 +481,17 @@
 		},
 		"svgFileRecolor": {
 			"widgets/tooltip.svgz": {
-				"currentColor": "bg.deep"
+				"currentColor": "paper-edge"
 			},
 			"solid/widgets/tooltip.svgz": {
-				"currentColor": "bg.deep"
+				"currentColor": "paper-edge"
 			},
 			"translucent/widgets/tooltip.svgz": {
-				"currentColor": "bg.deep"
+				"currentColor": "paper-edge"
 			}
 		},
 		"panelScrim": {
-			"color": "bg.base",
+			"color": "background",
 			"opacity": 0.8,
 			"from": "fill:#000000;opacity:0.65",
 			"files": [
@@ -505,103 +505,103 @@
 		"svgColorMap": {
 			"#3daee6": "dusk",
 			"#4285f4": "dusk",
-			"#dfdfdf": "fg.bright",
+			"#dfdfdf": "text",
 			"#1a73e8": "dusk",
 			"#b74aff": "punch",
 			"#f04a50": "red",
 			"#81c995": "green",
-			"#ffffff": "fg.bright",
+			"#ffffff": "text",
 			"#eaeaea": "fg.bone",
 			"#c1c1c1": "taupe",
 			"#b6b6b6": "taupe",
 			"#acb1bc": "ansi.blue",
 			"#989898": "fg.rose",
-			"#646464": "fg.faint",
-			"#5a616e": "fg.faint",
-			"#5a5a5a": "border",
-			"#424242": "border",
-			"#3a3a3a": "bg.chrome",
-			"#36383e": "bg.chrome",
-			"#343031": "bg.chrome",
-			"#26272a": "bg.chrome",
-			"#292929": "bg.chrome",
-			"#262626": "bg.chrome",
-			"#242424": "bg.chrome",
-			"#212121": "bg.base",
-			"#1f1f1f": "bg.base",
-			"#1e1e1e": "bg.base",
-			"#1c1c1c": "bg.base",
-			"#1a1a1a": "bg.base",
-			"#0f0f0f": "bg.deep"
+			"#646464": "text-faint",
+			"#5a616e": "text-faint",
+			"#5a5a5a": "window-border",
+			"#424242": "window-border",
+			"#3a3a3a": "window",
+			"#36383e": "window",
+			"#343031": "window",
+			"#26272a": "window",
+			"#292929": "window",
+			"#262626": "window",
+			"#242424": "window",
+			"#212121": "background",
+			"#1f1f1f": "background",
+			"#1e1e1e": "background",
+			"#1c1c1c": "background",
+			"#1a1a1a": "background",
+			"#0f0f0f": "paper-edge"
 		},
 		"colorMap": {
-			"#212121": "bg.base",
-			"#282828": "bg.chrome",
-			"#2C2C2C": "bg.chrome",
-			"#2e2e2e": "bg.chrome",
-			"#323232": "bg.chrome",
-			"#4d4d4d": "border",
-			"#535353": "border",
-			"#474747": "border",
-			"#3a474e": "border",
-			"#dfdfdf": "fg.bright",
-			"#efefef": "fg.bright",
-			"#ffffff": "fg.bright",
-			"#787878": "fg.muted",
-			"#696969": "fg.muted",
+			"#212121": "background",
+			"#282828": "window",
+			"#2C2C2C": "window",
+			"#2e2e2e": "window",
+			"#323232": "window",
+			"#4d4d4d": "window-border",
+			"#535353": "window-border",
+			"#474747": "window-border",
+			"#3a474e": "window-border",
+			"#dfdfdf": "text",
+			"#efefef": "text",
+			"#ffffff": "text",
+			"#787878": "text-second",
+			"#696969": "text-second",
 			"#4285f4": "dusk",
 			"#E040FB": "punch",
 			"#0057AE": "taupe"
 		},
 		"namedColorMap": {
-			"white": "fg.bright"
+			"white": "text"
 		}
 	},
 	"gtkTheme": {
 		"baseTheme": "/usr/share/themes/Orchis-Dark",
 		"cssColorMap": {
 			"#031579": "dusk",
-			"#090909": "bg.deep",
-			"#0c0c0c": "bg.deep",
-			"#0f0f0f": "bg.deep",
+			"#090909": "paper-edge",
+			"#0c0c0c": "paper-edge",
+			"#0f0f0f": "paper-edge",
 			"#0f9ac8": "sky",
-			"#121212": "bg.deep",
-			"#131313": "bg.deep",
+			"#121212": "paper-edge",
+			"#131313": "paper-edge",
 			"#135cbc": "dusk",
-			"#141414": "bg.deep",
+			"#141414": "paper-edge",
 			"#1667d3": "dusk",
-			"#171717": "bg.deep",
-			"#191919": "bg.deep",
+			"#171717": "paper-edge",
+			"#191919": "paper-edge",
 			"#1a5fb4": "dusk",
 			"#1a73e8": "dusk",
 			"#1b73e8": "dusk",
 			"#1c6d38": "green",
 			"#1c71d8": "dusk",
-			"#1d1d1d": "bg.base",
-			"#1e1e1e": "bg.base",
-			"#1f1f1f": "bg.base",
-			"#202020": "bg.base",
-			"#212121": "bg.base",
+			"#1d1d1d": "background",
+			"#1e1e1e": "background",
+			"#1f1f1f": "background",
+			"#202020": "background",
+			"#212121": "background",
 			"#213397": "dusk",
 			"#241f31": "ansi.black",
-			"#242424": "bg.chrome",
+			"#242424": "window",
 			"#26a269": "green",
 			"#27a66c": "green",
 			"#2861c6": "dusk",
 			"#29ae74": "green",
-			"#2b2928": "bg.chrome",
+			"#2b2928": "window",
 			"#2b9751": "green",
-			"#2c2c2c": "bg.chrome",
+			"#2c2c2c": "window",
 			"#2d3949": "ansi.black.bright",
 			"#2ec27e": "green",
-			"#2f2f2f": "bg.chrome",
+			"#2f2f2f": "window",
 			"#303030": "ansi.black",
 			"#3281ea": "dusk",
 			"#33302f": "ansi.black",
 			"#333333": "ansi.black",
 			"#337fdc": "dusk",
 			"#33d17a": "green",
-			"#342c27": "border",
+			"#342c27": "window-border",
 			"#343434": "ansi.black",
 			"#363636": "ansi.black",
 			"#38c76a": "green",
@@ -621,42 +621,42 @@
 			"#428bec": "azure",
 			"#444444": "ansi.black",
 			"#455a64": "ansi.black.bright",
-			"#463e39": "border",
-			"#464646": "border",
-			"#474341": "border",
+			"#463e39": "window-border",
+			"#464646": "window-border",
+			"#474341": "window-border",
 			"#478eec": "azure",
 			"#479863": "green",
 			"#498fec": "azure",
-			"#4a4a4a": "border",
-			"#4c4c4c": "border",
+			"#4a4a4a": "window-border",
+			"#4c4c4c": "window-border",
 			"#4cb168": "green",
-			"#4d4d4d": "border",
-			"#505050": "border",
+			"#4d4d4d": "window-border",
+			"#505050": "window-border",
 			"#5194ed": "azure",
-			"#535353": "border",
-			"#545454": "border",
+			"#535353": "window-border",
+			"#545454": "window-border",
 			"#574f4a": "rust",
 			"#57e389": "green",
-			"#595959": "border",
-			"#5a5a5a": "border",
+			"#595959": "window-border",
+			"#5a5a5a": "window-border",
 			"#5b9aee": "azure",
 			"#5c9bee": "azure",
-			"#5e5c64": "border",
+			"#5e5c64": "window-border",
 			"#609def": "azure",
 			"#613583": "ansi.black.bright",
-			"#616161": "border",
+			"#616161": "window-border",
 			"#62a0ea": "azure",
-			"#63452c": "border",
-			"#646464": "fg.faint",
+			"#63452c": "window-border",
+			"#646464": "text-faint",
 			"#65a1ef": "azure",
-			"#666666": "fg.faint",
+			"#666666": "text-faint",
 			"#66bb6a": "green",
 			"#6a007e": "ansi.black",
-			"#6a582c": "border",
+			"#6a582c": "window-border",
 			"#6a7ce0": "azure",
 			"#6ab85b": "green",
 			"#6d53e0": "ansi.blue",
-			"#6e6d71": "fg.faint",
+			"#6e6d71": "text-faint",
 			"#70a7f0": "azure",
 			"#727272": "dusk",
 			"#73c48f": "green",
@@ -666,7 +666,7 @@
 			"#7a7a7a": "dusk",
 			"#7ad9f1": "sky",
 			"#7b736e": "rust",
-			"#808080": "fg.muted",
+			"#808080": "text-second",
 			"#813d9c": "dusk",
 			"#81c995": "green",
 			"#830e97": "ansi.black.bright",
@@ -683,7 +683,7 @@
 			"#986a44": "rust",
 			"#9945b5": "lilac",
 			"#99c1f1": "sky",
-			"#9a9996": "fg.muted",
+			"#9a9996": "text-second",
 			"#9c27b0": "dusk",
 			"#9e91e8": "ansi.blue",
 			"#9f9792": "rust",
@@ -730,7 +730,7 @@
 			"#de8800": "rust",
 			"#deddda": "ansi.green",
 			"#dedede": "fg.bone",
-			"#dfdfdf": "fg.bright",
+			"#dfdfdf": "text",
 			"#e01b24": "red",
 			"#e33b6a": "punch",
 			"#e3cf9c": "sand",
@@ -767,7 +767,7 @@
 			"#f6695e": "red",
 			"#f66c62": "red",
 			"#f6d32d": "gold",
-			"#f6f5f4": "fg.bright",
+			"#f6f5f4": "text",
 			"#f75a61": "red",
 			"#f77466": "red",
 			"#f77b72": "red",
@@ -807,7 +807,7 @@
 			"#ffead1": "peach",
 			"#fffa7d": "sand",
 			"#ffffa8": "sand",
-			"#ffffff": "fg.bright"
+			"#ffffff": "text"
 		},
 		"pngColorMap": {
 			"#3380E6": "dusk"
@@ -817,13 +817,13 @@
 	"opencode": {
 		"defs": {
 			"magnolia": "fg",
-			"text": "fg.bright",
-			"muted": "fg.muted",
-			"faint": "fg.faint",
+			"text": "text",
+			"muted": "text-second",
+			"faint": "text-faint",
 			"rose": "fg.rose",
-			"bgBase": "bg.base",
-			"bgChrome": "bg.chrome",
-			"border": "border"
+			"bgBase": "background",
+			"bgChrome": "window",
+			"border": "window-border"
 		},
 		"theme": {
 			"primary": "magnolia",
@@ -838,7 +838,7 @@
 			"background": "bgBase",
 			"backgroundPanel": "bgChrome",
 			"backgroundElement": "bgChrome",
-			"border": "border",
+			"border": "window-border",
 			"borderActive": "magnolia",
 			"borderSubtle": "faint",
 			"diffAdded": "mint",
@@ -880,43 +880,43 @@
 	},
 	"mailspring": {
 		"accent": "petal",
-		"backgroundPrimary": "bg.base",
-		"backgroundSecondary": "bg.chrome",
-		"backgroundTertiary": "border",
-		"text": "fg.bright",
-		"textInverse": "bg.base",
-		"textMuted": "fg.muted",
-		"deep": "bg.deep"
+		"backgroundPrimary": "background",
+		"backgroundSecondary": "window",
+		"backgroundTertiary": "window-border",
+		"text": "text",
+		"textInverse": "background",
+		"textMuted": "text-second",
+		"deep": "paper-edge"
 	},
 	"t3code": {
 		"id": "magnolia",
 		"name": "Magnolia",
 		"dark": {
-			"canvas": "bg.base",
-			"chrome": "bg.chrome",
-			"toolbar": "bg.chrome",
+			"canvas": "background",
+			"chrome": "window",
+			"toolbar": "window",
 			"toolbarForeground": "fg",
-			"toolbarBorder": "bg.deep",
+			"toolbarBorder": "paper-edge",
 			"toolbarControl": "fg/20",
 			"toolbarControlForeground": "fg",
 			"toolbarControlHover": "fg/30",
-			"surface": "bg.base",
-			"surfaceRaised": "bg.chrome",
-			"surfaceOverlay": "bg.chrome",
-			"text": "fg.bright",
-			"textMuted": "fg.muted",
-			"border": "border",
-			"input": "bg.chrome",
+			"surface": "background",
+			"surfaceRaised": "window",
+			"surfaceOverlay": "window",
+			"text": "text",
+			"textMuted": "text-second",
+			"border": "window-border",
+			"input": "window",
 			"focus": "fg",
 			"accent": "fg",
-			"accentForeground": "bg.chrome",
+			"accentForeground": "window",
 			"secondary": "fg/20",
 			"secondaryForeground": "fg",
-			"muted": "bg.chrome",
-			"mutedForeground": "fg.muted",
-			"placeholder": "fg.faint",
-			"secondaryLabel": "fg.muted",
-			"iconMuted": "fg.muted",
+			"muted": "window",
+			"mutedForeground": "text-second",
+			"placeholder": "text-faint",
+			"secondaryLabel": "text-second",
+			"iconMuted": "text-second",
 			"error": "red",
 			"errorForeground": "red",
 			"errorSurface": "red/26",
@@ -928,31 +928,31 @@
 			"updateSurface": "green/26",
 			"accentSurface": "fg/20",
 			"accentSurfaceForeground": "fg",
-			"messageSurface": "bg.chrome",
-			"messageForeground": "fg.bright",
+			"messageSurface": "window",
+			"messageForeground": "text",
 			"messageAction": "fg/20",
 			"messageActionForeground": "fg",
 			"messageActionHover": "fg/30",
-			"codeBackground": "bg.deep",
+			"codeBackground": "paper-edge",
 			"codeForeground": "mint",
 			"searchMatchBackground": "fg/30",
-			"searchMatchForeground": "fg.bright",
+			"searchMatchForeground": "text",
 			"searchMatchActiveBackground": "fg/50",
-			"searchMatchActiveForeground": "fg.bright",
-			"sidebar": "bg.chrome",
+			"searchMatchActiveForeground": "text",
+			"sidebar": "window",
 			"sidebarForeground": "fg",
-			"sidebarMutedForeground": "fg.muted",
+			"sidebarMutedForeground": "text-second",
 			"sidebarControlSurface": "fg/20",
 			"sidebarRowHover": "fg/20",
 			"sidebarRowActive": "fg/30",
 			"sidebarRowSelected": "fg/50",
-			"sidebarBorder": "bg.deep",
-			"terminalBackground": "bg.base",
+			"sidebarBorder": "paper-edge",
+			"terminalBackground": "background",
 			"terminalForeground": "fg",
 			"terminalCursor": "rosewater",
 			"terminalSelection": "fg/50",
 			"terminalScrollbar": "fg/20",
-			"terminalScrollbarHover": "fg.faint"
+			"terminalScrollbarHover": "text-faint"
 		},
 		"light": {
 			"canvas": "background",
@@ -1019,7 +1019,7 @@
 		},
 		"cssVars": {
 			"bullet": {
-				"dark": "fg.bright",
+				"dark": "text",
 				"light": "text"
 			},
 			"link": {
@@ -1031,7 +1031,7 @@
 				"light": "accent-soft/cc"
 			},
 			"focus": {
-				"dark": "fg.bright",
+				"dark": "text",
 				"light": "text"
 			}
 		}
@@ -1042,16 +1042,16 @@
 		"fillPattern": "(?i)(background|highlight|selection|shadow|slider|ruler|fill|wash)",
 		"notFillPattern": "(?i)(foreground|border)",
 		"ink": {
-			"bg.base": "paper",
-			"bg.chrome": "paper",
-			"bg.deep": "paper",
+			"background": "paper",
+			"window": "paper",
+			"paper-edge": "paper",
 			"fg": "text",
-			"fg.bright": "text",
+			"text": "text",
 			"fg.bone": "text-soft",
-			"fg.muted": "text-second",
-			"fg.faint": "text-faint",
+			"text-second": "text-second",
+			"text-faint": "text-faint",
 			"fg.rose": "hl-punctuation",
-			"border": "window-border",
+			"window-border": "window-border",
 			"red": "red-light",
 			"mint": "jade",
 			"green": "jade",
@@ -1090,11 +1090,11 @@
 			"mint": "jade"
 		},
 		"fill": {
-			"bg.base": "background",
-			"bg.chrome": "window",
-			"bg.deep": "paper-edge",
+			"background": "background",
+			"window": "window",
+			"paper-edge": "paper-edge",
 			"fg": "rose",
-			"border": "window-border",
+			"window-border": "window-border",
 			"dusk": "accent-soft",
 			"red": "red-light",
 			"mint": "jade",
