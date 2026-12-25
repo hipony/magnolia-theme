@@ -26,17 +26,17 @@ The palette in [`palette/palette.json`](palette/palette.json) is the source of t
 | Color | Hex | Role |
 | --- | --- | --- |
 | **Backgrounds** | | |
-| `bg.base` | `#11122C` | Editor, panels, widgets, menus |
-| `bg.chrome` | `#17183B` | Activity bar, side bar, status bar, title bar, tab strip |
-| `bg.deep` | `#0D0E22` | Darker than base: unfocused inactive tabs |
+| `background` | `#11122C` | Editor, panels, widgets, menus |
+| `window` | `#17183B` | Activity bar, side bar, status bar, title bar, tab strip |
+| `paper-edge` | `#0D0E22` | Darker than base: unfocused inactive tabs |
 | **Text & neutrals** | | |
 | `fg` | `#FFD1DA` | Magnolia pink: default foreground and UI accent; control keywords, types |
-| `fg.bright` | `#FFEBEF` | Near-white pink: base text, variables |
+| `text` | `#FFEBEF` | Near-white pink: base text, variables |
 | `fg.bone` | `#E8EEEA` | Off-white: decorators, language constants, heading 2 |
-| `fg.muted` | `#9D8EA4` | Muted mauve: disabled text, secondary labels |
-| `fg.faint` | `#75647C` | Faint: inactive items, ignored files, resolved markers |
+| `text-second` | `#9D8EA4` | Muted mauve: disabled text, secondary labels |
+| `text-faint` | `#75647C` | Faint: inactive items, ignored files, resolved markers |
 | `fg.rose` | `#9F868A` | Rose grey: punctuation, brackets, selections, line numbers |
-| `border` | `#6E5D75` | Contrast borders, table borders |
+| `window-border` | `#6E5D75` | Contrast borders, table borders |
 | **Accents** | | |
 | `red` | `#f38ba8` | Errors, deleted, breakpoints, self/this, emphasis |
 | `mint` | `#DCE5E0` | Added/inserted, raw code, pale accents |
@@ -91,8 +91,8 @@ Terminal mapping (ANSI 16, shared by the VS Code terminal, Konsole and Ghostty e
 | 13 (bright magenta) | `ansi.petal.bright` | `#f9d8ef` |
 | 6 | `ansi.cyan` | `#9fd8cd` |
 | 14 (bright cyan) | `ansi.cyan.bright` | `#bfe9e0` |
-| 7 | `fg.muted` | `#9D8EA4` |
-| 15 (bright white) | `fg.bright` | `#FFEBEF` |
+| 7 | `text-second` | `#9D8EA4` |
+| 15 (bright white) | `text` | `#FFEBEF` |
 
 ### Light palette
 
@@ -101,16 +101,16 @@ The light appearance. Each light color names the dark color it stands for. The v
 | Color | Hex | Role | Pairs with |
 | --- | --- | --- | --- |
 | **Backgrounds** | | | |
-| `background` | `#f6f6f6` | Base background: page, editor, terminal | `bg.base` |
-| `window` | `#f0f0f0` | Chrome: side bar, toolbar, panels, code blocks | `bg.chrome` |
+| `background` | `#f6f6f6` | Base background: page, editor, terminal | `background` |
+| `window` | `#f0f0f0` | Chrome: side bar, toolbar, panels, code blocks | `window` |
 | `paper` | `#fdfdfd` | Lightest surface; text on the accent |  |
-| `paper-edge` | `#e8e8e8` | Darker than window: chrome borders | `bg.deep` |
+| `paper-edge` | `#e8e8e8` | Darker than window: chrome borders | `paper-edge` |
 | **Text & neutrals** | | | |
-| `text` | `#1a1a1a` | Base text | `fg.bright` |
+| `text` | `#1a1a1a` | Base text | `text` |
 | `text-soft` | `#4f4f4f` | Soft text: summaries, the terminal cursor |  |
-| `text-second` | `#666666` | Secondary labels, muted text | `fg.muted` |
-| `text-faint` | `#808080` | Faint text, placeholders | `fg.faint` |
-| `window-border` | `#cccccc` | Contrast borders | `border` |
+| `text-second` | `#666666` | Secondary labels, muted text | `text-second` |
+| `text-faint` | `#808080` | Faint text, placeholders | `text-faint` |
+| `window-border` | `#cccccc` | Contrast borders | `window-border` |
 | **Accents** | | | |
 | `accent-soft` | `#ffd1da` | Pale magnolia pink: highlight band, hover and selection fills | `fg` |
 | `accent-mark` | `#ff90bc` | Punch pink: small marks and diamonds | `punch` |
