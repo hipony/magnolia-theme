@@ -10,6 +10,12 @@ All notable changes to the "magnolia-theme" extension will be documented in this
 - Light terminal mapping (`ansiLight`) and the light bright cyan `cyan-bright` `#426861`
 - Lint check: every UI key of the dark theme must be a color that the installed VS Code registers (`gitlens.*` allowed); skipped when no VS Code is found
 
+- Neutral colors that hipony-blog uses: the dark `text-soft` `#cbbfd0`, and `spinner-trail` in the dark `#7a7a7a` and the light `#a0a0a0`
+
+### Changed
+
+- Seven dark neutral colors of `palette/palette.json` take the names of the light palette, so one name means one role in both: `bg.base` is `background`, `bg.chrome` is `window`, `bg.deep` is `paper-edge`, `border` is `window-border`, `fg.bright` is `text`, `fg.muted` is `text-second`, `fg.faint` is `text-faint`
+
 ### Fixed
 
 - Keyboard focus is visible again: `focusBorder` was fully transparent, now `fg` at 50 %

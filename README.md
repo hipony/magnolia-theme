@@ -32,11 +32,13 @@ The palette in [`palette/palette.json`](palette/palette.json) is the source of t
 | **Text & neutrals** | | |
 | `fg` | `#FFD1DA` | Magnolia pink: default foreground and UI accent; control keywords, types |
 | `text` | `#FFEBEF` | Near-white pink: base text, variables |
+| `text-soft` | `#cbbfd0` | Soft text: summaries |
 | `fg.bone` | `#E8EEEA` | Off-white: decorators, language constants, heading 2 |
 | `text-second` | `#9D8EA4` | Muted mauve: disabled text, secondary labels |
 | `text-faint` | `#75647C` | Faint: inactive items, ignored files, resolved markers |
 | `fg.rose` | `#9F868A` | Rose grey: punctuation, brackets, selections, line numbers |
 | `window-border` | `#6E5D75` | Contrast borders, table borders |
+| `spinner-trail` | `#7a7a7a` | Second color of the loading spinner |
 | **Accents** | | |
 | `red` | `#f38ba8` | Errors, deleted, breakpoints, self/this, emphasis |
 | `mint` | `#DCE5E0` | Added/inserted, raw code, pale accents |
@@ -107,10 +109,11 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `paper-edge` | `#e8e8e8` | Darker than window: chrome borders | `paper-edge` |
 | **Text & neutrals** | | | |
 | `text` | `#1a1a1a` | Base text | `text` |
-| `text-soft` | `#4f4f4f` | Soft text: summaries, the terminal cursor |  |
+| `text-soft` | `#4f4f4f` | Soft text: summaries, the terminal cursor | `text-soft` |
 | `text-second` | `#666666` | Secondary labels, muted text | `text-second` |
 | `text-faint` | `#808080` | Faint text, placeholders | `text-faint` |
 | `window-border` | `#cccccc` | Contrast borders | `window-border` |
+| `spinner-trail` | `#a0a0a0` | Second color of the loading spinner | `spinner-trail` |
 | **Accents** | | | |
 | `accent-soft` | `#ffd1da` | Pale magnolia pink: highlight band, hover and selection fills | `fg` |
 | `accent-mark` | `#ff90bc` | Punch pink: small marks and diamonds | `punch` |
