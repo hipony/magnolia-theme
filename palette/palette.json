@@ -22,6 +22,10 @@
 			"hex": "#FFEBEF",
 			"role": "Near-white pink: base text, variables"
 		},
+		"text-soft": {
+			"hex": "#cbbfd0",
+			"role": "Soft text: summaries"
+		},
 		"fg.bone": {
 			"hex": "#E8EEEA",
 			"role": "Off-white: decorators, language constants, heading 2"
@@ -41,6 +45,10 @@
 		"window-border": {
 			"hex": "#6E5D75",
 			"role": "Contrast borders, table borders"
+		},
+		"spinner-trail": {
+			"hex": "#7a7a7a",
+			"role": "Second color of the loading spinner"
 		},
 		"red": {
 			"hex": "#f38ba8",
@@ -200,6 +208,11 @@
 			"role": "Contrast borders",
 			"pairs": "window-border"
 		},
+		"spinner-trail": {
+			"hex": "#a0a0a0",
+			"role": "Second color of the loading spinner",
+			"pairs": "spinner-trail"
+		},
 		"text": {
 			"hex": "#1a1a1a",
 			"role": "Base text",
@@ -207,7 +220,8 @@
 		},
 		"text-soft": {
 			"hex": "#4f4f4f",
-			"role": "Soft text: summaries, the terminal cursor"
+			"role": "Soft text: summaries, the terminal cursor",
+			"pairs": "text-soft"
 		},
 		"text-second": {
 			"hex": "#666666",

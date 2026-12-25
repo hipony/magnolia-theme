@@ -1042,7 +1042,8 @@ def emit_gtk_theme(palette):
 
 GROUPS = [
     ("Backgrounds", ["background", "window", "paper-edge"]),
-    ("Text & neutrals", ["fg", "text", "fg.bone", "text-second", "text-faint", "fg.rose", "window-border"]),
+    ("Text & neutrals", ["fg", "text", "text-soft", "fg.bone", "text-second", "text-faint", "fg.rose", "window-border",
+                         "spinner-trail"]),
     ("Accents", ["red", "mint", "green", "blush", "gold", "sand", "peach", "punch", "dusk", "lilac", "taupe",
                  "cream", "petal", "maroon", "sky", "azure", "periwinkle", "rosewater", "flamingo",
                  "comment", "rust"]),
@@ -1051,7 +1052,7 @@ GROUPS = [
 
 LIGHT_GROUPS = [
     ("Backgrounds", ["background", "window", "paper", "paper-edge"]),
-    ("Text & neutrals", ["text", "text-soft", "text-second", "text-faint", "window-border"]),
+    ("Text & neutrals", ["text", "text-soft", "text-second", "text-faint", "window-border", "spinner-trail"]),
     ("Accents", ["accent-soft", "accent-mark", "link-mark", "rose", "red-light", "sand", "jade", "sky",
                  "lilac", "ember"]),
     ("Syntax", ["hl-comment", "hl-keyword", "hl-control", "hl-operator", "hl-string", "hl-escape",
