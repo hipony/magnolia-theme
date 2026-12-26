@@ -351,9 +351,9 @@ def lint_exports(palette):
 
     for rel in (f"kde/{palette['name']}.colors", f"konsole/{palette['name']}.colorscheme"):
         text = (EXPORTS / rel).read_text()
-        for value in re.findall(r"^Color=([\d,]+)", text, re.M):
+        for key, value in re.findall(r"^(\w+)=(\d+,\d+,\d+)$", text, re.M):
             if value not in allowed_rgb:
-                problems.append(f"  {rel}: Color={value} is not a palette color")
+                problems.append(f"  {rel}: {key}={value} is not a palette color")
 
     for name in (f"{palette['name']}.kvconfig", f"{palette['name']}.svg"):
         path = EXPORTS / "kvantum" / palette["name"] / name
