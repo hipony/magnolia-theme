@@ -2,6 +2,12 @@
 
 All notable changes to the "magnolia-theme" extension will be documented in this file.
 
+## [0.7.0] - 2026-12-26
+
+### Removed
+
+- T3 Code theme (`exports/t3code/magnolia.json`) with its CSS layer and the `t3code` section of `palette/palette.json`; [hipony-style](https://github.com/hipony/style) builds the theme since its version 1.1.0, as `dist/t3code/magnolia.json`
+
 ## [0.6.0] - 2026-12-25
 
 ### Added

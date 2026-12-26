@@ -187,7 +187,7 @@ Light terminal mapping (ANSI 16, used by the light VS Code theme):
 - **Konsole**: copy [`exports/konsole/Magnolia.colorscheme`](exports/konsole/Magnolia.colorscheme) to `~/.local/share/konsole/`
 - **Ghostty**: add `config-file = <repo>/exports/ghostty/Magnolia.ghostty` to `~/.config/ghostty/config` (or `config.ghostty` on Ghostty 1.2+)
 - **opencode**: copy [`exports/opencode/magnolia.json`](exports/opencode/magnolia.json) to `~/.config/opencode/themes/`, restart opencode, then select via `/theme`
-- **T3 Code**: ask a T3 Code agent to apply [`exports/t3code/magnolia.json`](exports/t3code/magnolia.json) with `t3_theme_set` as theme id `magnolia` (light and dark variants; set the appearance to *system* to follow the OS)
+- **T3 Code**: the theme is in [hipony-style](https://github.com/hipony/style); ask a T3 Code agent to apply [`dist/t3code/magnolia.json`](https://github.com/hipony/style/blob/main/dist/t3code/magnolia.json) with `t3_theme_set` as theme id `magnolia` (light and dark variants; set the appearance to *system* to follow the OS)
 - **Mailspring**: copy [`exports/mailspring/ui-magnolia`](exports/mailspring/ui-magnolia) to `~/.config/Mailspring/packages/`, restart Mailspring, then select "Magnolia" in *Preferences → Appearance → Theme* (accent: petal, independent of the system selection color)
 
 ## License

@@ -4,7 +4,7 @@
 - Lints the VS Code theme against palette/palette.json (no stray colors) and against the color ids of the installed VS Code
 - Generates the light VS Code theme from the dark one (palette.json["vscodeLight"]) and lints it:
   light palette colors only, the light ANSI mapping, 4.5:1 contrast of every token color
-- Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, a Mailspring theme, and a T3 Code theme into exports/
+- Emits Konsole .colorscheme, KDE .colors, Kvantum, Plasma, GTK, and Ghostty themes, the opencode theme, and a Mailspring theme into exports/
 - Regenerates the palette table in README.md
 
 Zero dependencies, Python 3.8+. Run: python3 tools/generate.py
@@ -22,7 +22,6 @@ PALETTE_PATH = ROOT / "palette" / "palette.json"
 THEME_PATH = ROOT / "themes" / "Magnolia Theme-color-theme.json"
 LIGHT_THEME_PATH = ROOT / "themes" / "Magnolia Light-color-theme.json"
 README_PATH = ROOT / "README.md"
-T3CODE_CSS_PATH = ROOT / "tools" / "t3code.css"
 EXPORTS = ROOT / "exports"
 
 README_START = "<!-- generated:palette:start -->"
@@ -44,6 +43,12 @@ def hex_base(hexcolor):
     elif len(h) == 4:
         h = "".join(c * 2 for c in h)
     return h[:6].lower(), (h[6:].lower() if len(h) == 8 else None)
+
+
+def resolve_color(ref, value):
+    """Resolve 'name' or 'name/aa' (two-digit hex alpha) against a name->hex map."""
+    name, _, alpha = value.partition("/")
+    return ref[name] + alpha
 
 
 # ---------- lint ----------
@@ -155,7 +160,7 @@ def emit_vscode_light(palette):
     colors = {}
     for key, value in dark["colors"].items():
         if key in rules["overrides"]:
-            colors[key] = t3_color(light, rules["overrides"][key])
+            colors[key] = resolve_color(light, rules["overrides"][key])
         elif key in ansi_keys:
             colors[key] = light[ansi_keys[key]]
         else:
@@ -184,15 +189,6 @@ def contrast(a, b):
         return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
     hi, lo = sorted((lum(hex_base(a)[0]), lum(hex_base(b)[0])), reverse=True)
     return (hi + 0.05) / (lo + 0.05)
-
-
-def blend(color, background):
-    """Return the opaque #rrggbb of a color with optional alpha on an opaque background."""
-    top, alpha = hex_base(color)
-    under, _ = hex_base(background)
-    a = int(alpha or "ff", 16) / 255
-    return "#" + "".join(
-        f"{round(int(top[i:i + 2], 16) * a + int(under[i:i + 2], 16) * (1 - a)):02x}" for i in (0, 2, 4))
 
 
 def lint_vscode_light(palette):
@@ -414,34 +410,6 @@ def lint_exports(palette):
                 problems.append(f"  gtk/{rel}: #{hx} should have been remapped (regenerate)")
             elif hx not in allowed_hex and hx not in GTK_BENIGN:
                 problems.append(f"  gtk/{rel}: stray #{hx}")
-
-    t3_path = EXPORTS / "t3code" / f"{palette['t3code']['id']}.json"
-    t3_doc = json.loads(t3_path.read_text())
-    light_hex = {h.lstrip("#").lower() for h in palette["_light_by_name"].values()}
-    css_root = re.search(r":root:not\(\.dark\) \{(.*?)\}", t3_doc["css"], re.S).group(1)
-    css_dark = re.search(r"\.dark \{(.*?)\}", t3_doc["css"], re.S).group(1)
-    css_rest = t3_doc["css"].split("}\n", 2)[2]
-    checks = [
-        ("dark colors", json.dumps([t3_doc["canvas"], t3_doc["accent"], t3_doc["colors"]]), allowed_hex),
-        ("dark css", css_dark, allowed_hex),
-        ("light variant", json.dumps(t3_doc["variants"]["light"]), light_hex),
-        ("light css", css_root, light_hex),
-        ("css template", css_rest, set()),
-    ]
-    for label, text, allowed in checks:
-        for hx in {m.lower() for m in re.findall(r"#([0-9a-fA-F]{6})", text)}:
-            if hx not in allowed:
-                problems.append(f"  t3code/{t3_path.name} ({label}): #{hx} is not a palette color")
-
-    # T3 Code draws <status>Foreground as text on the canvas and on the status tint, not on a solid fill.
-    for label, colors in (("dark", t3_doc["colors"]), ("light", t3_doc["variants"]["light"])):
-        for status in ("error", "warning", "update"):
-            text = colors[f"{status}Foreground"]
-            for role in ("canvas", "surfaceRaised", f"{status}Surface"):
-                ratio = contrast(text, blend(colors[role], colors["canvas"]))
-                if ratio < 4.5:
-                    problems.append(f"  t3code/{t3_path.name} ({label}): {status}Foreground {text}: "
-                                    f"{ratio:.2f}:1 on {role}, below 4.5:1")
 
     if problems:
         print("LINT: exports deviate from the palette:")
@@ -764,41 +732,6 @@ def emit_opencode(palette):
         "theme": theme,
     }
     out = EXPORTS / "opencode" / "magnolia.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(doc, indent="\t") + "\n")
-    return out
-
-
-# ---------- T3 Code ----------
-
-def t3_color(ref, value):
-    """Resolve 'name' or 'name/aa' (two-digit hex alpha) against a name->hex map."""
-    name, _, alpha = value.partition("/")
-    return ref[name] + alpha
-
-
-def emit_t3code(palette):
-    p = palette
-    t3 = p["t3code"]
-    dark, light = p["_by_name"], p["_light_by_name"]
-
-    def var_block(selector, ref, mode):
-        lines = [f"  --magnolia-{key}: {t3_color(ref, v[mode])};" for key, v in t3["cssVars"].items()]
-        return selector + " {\n" + "\n".join(lines) + "\n}\n"
-
-    css = (var_block(":root:not(.dark)", light, "light") + var_block(".dark", dark, "dark")
-           + "\n" + T3CODE_CSS_PATH.read_text())
-    colors = {role: t3_color(dark, v) for role, v in t3["dark"].items()}
-    doc = {
-        "name": t3["name"],
-        "appearance": "dark",
-        "canvas": colors["canvas"],
-        "accent": colors["accent"],
-        "colors": colors,
-        "variants": {"light": {role: t3_color(light, v) for role, v in t3["light"].items()}},
-        "css": css,
-    }
-    out = EXPORTS / "t3code" / f"{t3['id']}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent="\t") + "\n")
     return out
@@ -1138,13 +1071,12 @@ def main():
     gtk = emit_gtk_theme(palette)
     oc = emit_opencode(palette)
     ms = emit_mailspring(palette)
-    t3 = emit_t3code(palette)
     light_theme = emit_vscode_light(palette)
     ok = lint_vscode_light(palette) and ok
     readme = emit_readme(palette)
     ok = lint_exports(palette) and ok
     print(f"WROTE: {konsole.relative_to(ROOT)}, {ghostty.relative_to(ROOT)}, {kde.relative_to(ROOT)}, {oc.relative_to(ROOT)}")
-    print(f"WROTE: {ms.relative_to(ROOT)}, {t3.relative_to(ROOT)}, {light_theme.relative_to(ROOT)}")
+    print(f"WROTE: {ms.relative_to(ROOT)}, {light_theme.relative_to(ROOT)}")
     print(f"WROTE: {kvantum.relative_to(ROOT)}, {plasma.relative_to(ROOT)}, {gtk.relative_to(ROOT)}")
     if readme:
         print(f"WROTE: {readme.relative_to(ROOT)}")
