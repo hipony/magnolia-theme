@@ -178,6 +178,14 @@ Light terminal mapping (ANSI 16, used by the light VS Code theme):
 
 <!-- generated:palette:end -->
 
+### Light code colors
+
+A light code color (`hl-*`) comes from the dark color in its "Pairs with" column by three rules:
+
+- It keeps the OKLCH hue of the dark color, with a lower lightness.
+- The lightness order inverts: the lightest dark color gives the darkest light color. So both appearances keep the same groups.
+- Token classes that share one dark color also share one light color.
+
 ## Other apps
 
 - **KDE Plasma**: copy [`exports/kde/Magnolia.colors`](exports/kde/Magnolia.colors) to `~/.local/share/color-schemes/`, then select "Magnolia" in *System Settings → Colors & Themes → Colors*
