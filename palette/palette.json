@@ -187,27 +187,27 @@
 			"role": "Ember tag"
 		},
 		"series-1": {
-			"hex": "#1573b8",
+			"hex": "#a490f2",
 			"role": "Chart series 1"
 		},
 		"series-2": {
-			"hex": "#cb7b4c",
+			"hex": "#f982a7",
 			"role": "Chart series 2"
 		},
 		"series-3": {
-			"hex": "#08a89e",
+			"hex": "#5c9a66",
 			"role": "Chart series 3"
 		},
 		"series-4": {
-			"hex": "#cd3066",
+			"hex": "#d8b361",
 			"role": "Chart series 4"
 		},
 		"series-5": {
-			"hex": "#8f69fc",
+			"hex": "#93def4",
 			"role": "Chart series 5"
 		},
 		"series-6": {
-			"hex": "#686f00",
+			"hex": "#ac5521",
 			"role": "Chart series 6"
 		}
 	},
@@ -372,32 +372,32 @@
 			"pairs": "ansi.cyan.bright"
 		},
 		"series-1": {
-			"hex": "#19649e",
+			"hex": "#7558ca",
 			"role": "Chart series 1",
 			"pairs": "series-1"
 		},
 		"series-2": {
-			"hex": "#c17549",
+			"hex": "#ca5877",
 			"role": "Chart series 2",
 			"pairs": "series-2"
 		},
 		"series-3": {
-			"hex": "#02978d",
+			"hex": "#015f4a",
 			"role": "Chart series 3",
 			"pairs": "series-3"
 		},
 		"series-4": {
-			"hex": "#89394e",
+			"hex": "#987515",
 			"role": "Chart series 4",
 			"pairs": "series-4"
 		},
 		"series-5": {
-			"hex": "#845feb",
+			"hex": "#388da4",
 			"role": "Chart series 5",
 			"pairs": "series-5"
 		},
 		"series-6": {
-			"hex": "#636a01",
+			"hex": "#8b3603",
 			"role": "Chart series 6",
 			"pairs": "series-6"
 		}

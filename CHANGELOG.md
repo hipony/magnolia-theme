@@ -2,6 +2,12 @@
 
 All notable changes to the "magnolia-theme" extension will be documented in this file.
 
+## [0.8.0] - 2027-01-01
+
+### Changed
+
+- The six chart series colors `series-1` to `series-6` of both palettes take the hues of the tag colors: lilac, rose, jade, gold, sky, ember. They stay apart for color-blind readers
+
 ## [0.7.0] - 2026-12-26
 
 ### Removed

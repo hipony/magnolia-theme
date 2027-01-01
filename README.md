@@ -63,12 +63,12 @@ The palette in [`palette/palette.json`](palette/palette.json) is the source of t
 | `rust` | `#AA7477` | C++ preprocessor function names |
 | `ember` | `#ffb08a` | Ember tag |
 | **Chart series** | | |
-| `series-1` | `#1573b8` | Chart series 1 |
-| `series-2` | `#cb7b4c` | Chart series 2 |
-| `series-3` | `#08a89e` | Chart series 3 |
-| `series-4` | `#cd3066` | Chart series 4 |
-| `series-5` | `#8f69fc` | Chart series 5 |
-| `series-6` | `#686f00` | Chart series 6 |
+| `series-1` | `#a490f2` | Chart series 1 |
+| `series-2` | `#f982a7` | Chart series 2 |
+| `series-3` | `#5c9a66` | Chart series 3 |
+| `series-4` | `#d8b361` | Chart series 4 |
+| `series-5` | `#93def4` | Chart series 5 |
+| `series-6` | `#ac5521` | Chart series 6 |
 | **Terminal (ANSI only)** | | |
 | `ansi.black` | `#2b2c52` | ANSI black (velvet surface) |
 | `ansi.green` | `#D4DED9` | ANSI green (grey-tinted mint) |
@@ -146,12 +146,12 @@ The light appearance. Each light color names the dark color it stands for. The v
 | `hl-tag` | `#6f5658` | Tags | `taupe` |
 | `hl-punctuation` | `#7e666a` | Punctuation | `fg.rose` |
 | **Chart series** | | | |
-| `series-1` | `#19649e` | Chart series 1 | `series-1` |
-| `series-2` | `#c17549` | Chart series 2 | `series-2` |
-| `series-3` | `#02978d` | Chart series 3 | `series-3` |
-| `series-4` | `#89394e` | Chart series 4 | `series-4` |
-| `series-5` | `#845feb` | Chart series 5 | `series-5` |
-| `series-6` | `#636a01` | Chart series 6 | `series-6` |
+| `series-1` | `#7558ca` | Chart series 1 | `series-1` |
+| `series-2` | `#ca5877` | Chart series 2 | `series-2` |
+| `series-3` | `#015f4a` | Chart series 3 | `series-3` |
+| `series-4` | `#987515` | Chart series 4 | `series-4` |
+| `series-5` | `#388da4` | Chart series 5 | `series-5` |
+| `series-6` | `#8b3603` | Chart series 6 | `series-6` |
 | **Terminal (ANSI only)** | | | |
 | `cyan-bright` | `#426861` | Terminal bright cyan: the hue of ansi.cyan.bright, 5.4:1 on window | `ansi.cyan.bright` |
 
